@@ -137,14 +137,14 @@ a.btn{display:inline-block;font-weight:600;border-radius:8px;border:1px solid va
 .sheet [contenteditable]{outline:0;border-radius:3px}
 .sheet [contenteditable]:focus{background:#e4ecf8}
 .sheet .flag{background:#fbe3e0;box-shadow:0 0 0 2px #fbe3e0}
-.busy{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--head);color:var(--bg);border-top:2px solid var(--gold);padding:13px 16px;display:flex;gap:12px;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.busy{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--head);color:#fff;border-top:2px solid var(--gold);padding:13px 16px;display:flex;gap:12px;align-items:center;justify-content:center;font-size:14px;font-weight:600}
 .busy button{background:transparent;color:inherit;border-color:currentColor;padding:4px 10px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.1s infinite}
 @keyframes pulse{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.dot{animation:none}}
 #toast{position:fixed;left:16px;right:16px;bottom:70px;z-index:30;display:flex;justify-content:center;pointer-events:none}
-#toast div{background:var(--navy);color:var(--bg);border-left:3px solid var(--gold);padding:11px 16px;border-radius:4px;max-width:540px;font-size:14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
-#toast div.bad{background:var(--bad);color:#fff}
+#toast div{background:var(--navy);color:#fff;border-left:3px solid var(--gold);padding:11px 16px;border-radius:4px;max-width:540px;font-size:14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
+#toast div.bad{background:#b3261e;color:#fff}
 .banner{background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:12px 14px;font-size:13.5px;border-left:4px solid currentColor}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .steps div{border:1px solid var(--line);border-radius:4px;padding:12px;font-size:13px;color:var(--muted);background:var(--surface-2)}

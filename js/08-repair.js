@@ -49,7 +49,8 @@ function ruleDiagnosis(inc){const c=inc.code,ex=/extract|source|answers/i.test(i
  if(c==='rate_limited')return{cause:'The provider is limiting how much you can send right now.',fixes:['wait']};
  if(c==='invalid_json')return inc.cut?{cause:'The answer was cut off before it finished, usually because one request asked for too much.',fixes:ex?['smaller','retry']:wr?['factCap','retry']:['retry']}:{cause:'The model returned an answer the app could not read as data.',fixes:ex?['tidy','jsonRepair','smaller','retry']:['tidy','jsonRepair','retry']};
  if(c==='prompt_too_large')return{cause:'The request was larger than the model accepts.',fixes:ex?['smaller']:wr?['factCap']:['report']};
- if(['empty_completion','upstream_error','lib','api'].includes(c))return{cause:'This looks like a temporary failure on the AI side. Your data is unaffected.',fixes:['retry']};
+ if(c==='lib')return{cause:'A part of the app that reads files did not load. Reload the page and try again. If it keeps happening, send a problem report.',fixes:['retry','report']};
+ if(['empty_completion','upstream_error','api'].includes(c))return{cause:'This looks like a temporary failure on the AI side. Your data is unaffected.',fixes:['retry']};
  if(c==='refused')return{cause:'The model declined this content. Retrying unchanged gives the same result; edit the source text or the posting first.',fixes:['report']};
  if(checkData().some(i=>!i.style))return{cause:'The saved data has problems that can make steps fail.',fixes:['dataRepair','report']};
  return{cause:'This failure does not match a known pattern.',fixes:['retry','report']}}
