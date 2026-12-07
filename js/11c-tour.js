@@ -36,5 +36,6 @@ const Tour={i:0,el:null,list:[],
   if(!r||(!r.width&&!r.height)){ring.hidden=true;dim.hidden=false;card.style.left=Math.max(12,(W-cw)/2)+'px';card.style.top=Math.max(12,(H-ch)/2)+'px';return}
   dim.hidden=true;ring.hidden=false;const p=6,top=Math.max(4,r.top-p),left=Math.max(4,r.left-p),h=Math.min(r.height+2*p,H-top-4);
   Object.assign(ring.style,{top:top+'px',left:left+'px',width:Math.min(r.width+2*p,W-left-4)+'px',height:h+'px'});
+  if(W<640){card.style.left='12px';card.style.top=(top+h/2<H/2?Math.max(8,H-ch-12):12)+'px';return} // phone: dock the card on the half of the screen away from the control
   let y=top+h+12;if(y+ch>H-8)y=top-ch-12;if(y<8)y=Math.max(8,H-ch-8);
   card.style.top=y+'px';card.style.left=Math.min(Math.max(12,left),W-cw-12)+'px'}};
