@@ -107,7 +107,7 @@ function driveSyncController(){
    if(this.busy)return false;
    const g=this.gen;this.busy=true;this.dirty=false;clearTimeout(this.timer);this.paint();let res={changed:0,skipped:[]},held=0;
    try{this.persist(kit.ensureIds(S));
-    const d=SyncCore.diffLocal(kit.itemsOf(S),this.ledger,{allowBulk:false});held=d.held;
+    const items=kit.itemsOf(S);if(!this.ledger||!this.cfg.everSynced)for(const k of Object.keys(items))items[k].stamp=1;/* a device's first sync: what is already in Drive wins over the same item here, so a new device never overwrites a profile field with its own */const d=SyncCore.diffLocal(items,this.ledger,{allowBulk:false});held=d.held;
     const r=await core.syncWith(d.state,this.cfg.pass,(merged,local)=>{if(g!==this.gen)throw Object.assign(new Error('Sync was turned off on this device.'),{sync:true,code:'OFF'});this.applying=true;try{const a=kit.applyTo(S,merged,local);this.persist(null,a.touched);res=a;return a}finally{this.applying=false}});
     if(g!==this.gen)return false;
     this.ledger=r.ledger;await Local.set(r.ledger,'syncLedger');
