@@ -20,7 +20,7 @@ Menu names in Cloudflare move from time to time, so look around if a label diffe
 
 ## One-time setup (about 15 minutes)
 
-1. **Check the address is free.** In the DNS records for tazabbas.com, check that no record is named `resume`. If one exists, stop and find out what it is for before changing anything. To use another address, use it everywhere below; the deploy asks for it.
+1. **Check the address is free.** In the DNS records for tazabbas.com, check that no record is named `jobs`. If one exists, stop and find out what it is for before changing anything. To use another address, use it everywhere below; the deploy asks for it.
 2. **Make the Access application first**, so the address is never open:
    - Zero Trust, Access, Applications, **Add an application**, **Self-hosted**.
    - Name: Resume Engine. Domain: `jobs.tazabbas.com` with **no path**, so the sign-in also covers phone alerts on `/push/*`.
