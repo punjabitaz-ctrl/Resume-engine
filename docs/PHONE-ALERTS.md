@@ -59,7 +59,7 @@ Menu names in Cloudflare move from time to time, so look around if a label diffe
    - Send a test alert again. A message on the page says what the server answered.
 
 ## Good to know
-- **Four phones per app.** The push Worker keeps at most four phones for each app (`MAX_DEVICES` in `deploy/push/worker.js`), shared by everyone who uses Resume Engine at that address. With you and four testers that is not enough for everyone. Raising the number is a one-line change in the lifeos-dash Worker, then a redeploy; that is your call. A phone whose app has not updated its times for 8 days frees its place for a new one.
+- **Twelve phones for Resume Engine.** The push Worker keeps at most 12 phones for Resume Engine (`DEVICES` in lifeos-dash `deploy/push/wrangler.jsonc`, set 9 Dec 2026; other apps keep 4), shared by everyone who uses Resume Engine at that address. That covers you and your testers on a phone each with room to spare. To change it, edit that number (1 to 25) and redeploy the push Worker. A phone whose app has not updated its times for 8 days frees its place for a new one.
 - **What an alert shows** is set on the Alerts tab: a general line, the kind of reminder with no names (the default), or role and item names. The lines wait on the phone, in this browser's storage, so the phone can show them while the app is closed.
 - **When alerts come:** one alert a day at the chosen hour for everything due that day, and one two hours before an interview that has a time. Which kinds alert, and how many days ahead, is under Alert settings.
 - **Alert times are worked out on the phone** when the app is open, for the next week, and again a few seconds after any change that moves an alert. If the app is not opened for a week, the alerts stop until it is.
