@@ -85,3 +85,12 @@ Hosting the app at its own https address also removes a localhost risk: every pr
 - New outside addresses in the code: `https://accounts.google.com/o/oauth2/v2/auth` (sign-in, a page navigation) and `https://www.googleapis.com` (Drive calls). The content policy already allowed https connections, and page navigations are not limited by it.
 - Not yet verified: never run against real Google Drive or on a phone. The tests use a stand-in for the Drive calls.
 
+
+## Hosted copy behind Cloudflare Access (v0.25.0, 9 Dec 2026)
+
+- The hosted copy is a Worker with static assets only: no Worker script, no server code, no database, no secret. The host delivers files; data stays in each browser.
+- Its only address is the custom domain, protected by its own Access application (domain with no path, so `/push/*` is covered too). `workers_dev` and `preview_urls` are off, because those addresses would sit outside Access.
+- The served folder (`site/`) is made from an allow list: docs, tests, local start files and package files are never uploaded. The repository is public under AGPL-3.0, so the app's code itself is not secret; the sign-in keeps the running app and phone alerts private to Taz and the testers.
+- The deploy checks from outside that the address asks for the Access sign-in, and offers to take the app offline at once if it opens without one.
+- `X-Robots-Tag: noindex, nofollow, noarchive` on every page and a `robots.txt` that disallows GPTBot and every other crawler.
+- Not yet verified against a real Cloudflare account: the checks use stand-ins and `wrangler deploy --dry-run`.

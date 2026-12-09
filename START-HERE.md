@@ -11,9 +11,9 @@ Read **TESTER-KIT.md** (in the `docs` folder, or sent with this guide) after thi
 
 ## 1. Choose how to run it
 
-- **Web address (easiest).** Open the address Taz sends you, in Chrome or Edge, and go to step 4. Nothing to install. The website only delivers the app; your data is kept in your own browser, not on the site.
+- **Web address (easiest).** Open the address Taz sends you, in Chrome or Edge, and go to step 4. Nothing to install. The first time, a Cloudflare page asks for your email: type the address Taz added for you, then the code Cloudflare emails you. That sign-in keeps the app private to Taz's testers. Each device stays signed in for a while, then asks again. The website only delivers the app; your data is kept in your own browser, not on the site.
 - **On your own computer.** Download the zip and follow steps 2 and 3. Use this if you would rather run everything locally.
-- **On your phone.** Open the web address in Chrome. Every screen fits a phone, and jobs show as cards you can edit. Backups download to the phone; the Google Drive and OneDrive buttons need a computer. A phone keeps its own data, separate from your computer, so pick the one you will mostly use.
+- **On your phone.** Open the web address in Chrome and sign in the same way. Chrome's menu, **Install app**, puts it on your home screen. Every screen fits a phone, and jobs show as cards you can edit. Backups download to the phone; the Google Drive and OneDrive buttons need a computer. A phone keeps its own data, separate from your computer, unless you turn on **Sync across devices** in Setup (Taz can give you what it needs). Without sync, pick the one you will mostly use.
 
 Pick one and stay with it. The web address and the local copy keep separate data, even in the same browser. To move from one to the other, back up in one (step 7) and restore in the other.
 

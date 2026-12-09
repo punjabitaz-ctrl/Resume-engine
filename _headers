@@ -1,4 +1,5 @@
-# Security headers for the hosted copy (Cloudflare Pages reads this file). The page sets the same content policy itself as well.
+# Security headers for the hosted copy (Cloudflare reads this file from site/, see deploy/cloudflare). The page sets the same content policy itself as well.
+# The hosted copy is private, behind a Cloudflare Access sign-in: no page is for search engines or AI training (robots.txt says the same).
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Frame-Options: DENY
@@ -7,6 +8,5 @@
   Permissions-Policy: microphone=(self), camera=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
   Cache-Control: no-cache
+  X-Robots-Tag: noindex, nofollow, noarchive
 
-/tests/*
-  X-Robots-Tag: noindex

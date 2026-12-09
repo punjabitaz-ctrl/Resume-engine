@@ -2,3 +2,5 @@ node_modules/
 tests/out/
 .DS_Store
 __pycache__/
+site/
+deploy/cloudflare/wrangler.deploy.jsonc

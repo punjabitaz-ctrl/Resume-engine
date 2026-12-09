@@ -2,6 +2,16 @@
 
 Earlier versions are described in their commit messages.
 
+## 0.25.0 (9 Dec 2026): the hosted copy at resume.tazabbas.com
+
+- Resume Engine can now be hosted at `https://resume.tazabbas.com` behind a Cloudflare Access sign-in, as LifeOS and Ppl are. That address is what lets a phone sync with a computer, take phone alerts and install the app, and lets testers use it with nothing to install. Steps, testers and updates: docs/HOSTING.md.
+- `deploy/cloudflare`: a Cloudflare Worker with static assets only (no server code, no workers.dev or preview address), and **Deploy Resume Engine.bat**, a double-click deploy that checks the address first, signs in to Cloudflare, deploys, then checks from outside that the address asks for the Access sign-in and offers to take the app offline if it does not.
+- `scripts/site.mjs` makes `site/`, the lean folder that is served: the app's own files and nothing else, and it refuses to make one if a file the app loads is missing.
+- Every hosted page says `noindex, nofollow, noarchive`, and a new `robots.txt` turns away GPTBot and every other crawler.
+- The page asks for its manifest with the Access sign-in (`crossorigin="use-credentials"`), so installing on a phone works behind the sign-in.
+- The guides for Drive sync, phone alerts and testers (SYNC-SETUP.md, PHONE-ALERTS.md, START-HERE.md) now name the address and the Access sign-in.
+- New tests/hosting.test.mjs (plain node, stand-ins for Cloudflare and the address).
+
 ## 0.24.0 (9 Dec 2026): sync across devices
 
 - New **Sync across devices** card in Setup: keeps the fact base, jobs and resumes the same on your phone and your computer through your own Google Drive. Setup steps: docs/SYNC-SETUP.md.

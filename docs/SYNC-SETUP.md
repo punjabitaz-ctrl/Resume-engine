@@ -14,7 +14,7 @@ Resume Engine can keep your fact base, jobs and resumes the same on every device
 ## Where it works
 
 - The copy on your computer, started with `start-windows.bat` or `start-mac.command` at `http://localhost:8000`. Always open it at `localhost`, as the start files do: `127.0.0.1:8000` is a different address to Google.
-- A hosted https address, once there is one. **No hosted address is set up for Resume Engine yet.** Until it is, sync works between computers that each run the local copy. A phone cannot open your computer's `localhost`, so phone and computer sync needs the hosted address (docs/HOSTING.md; docs/PHONE-ALERTS.md suggests `resume.tazabbas.com`).
+- The hosted copy at `https://resume.tazabbas.com` (docs/HOSTING.md), once it is deployed. That is what lets a phone and a computer sync: a phone cannot open your computer's `localhost`. Until it is deployed, sync works between computers that each run the local copy.
 - Not inside Claude, and not when `index.html` is opened straight from a folder.
 
 ## Reuse the Google project from LifeOS and Wellness sync
@@ -26,10 +26,12 @@ For the copy on your computer:
 - Authorised JavaScript origins: `http://localhost:8000`
 - Authorised redirect URIs: `http://localhost:8000/`
 
-When a hosted address is chosen, also add (with your real host in place of `<host>`):
+For the hosted copy (if you deploy it at another address, use that one):
 
-- Authorised JavaScript origins: `https://<host>`
-- Authorised redirect URIs: `https://<host>/`
+- Authorised JavaScript origins: `https://resume.tazabbas.com`
+- Authorised redirect URIs: `https://resume.tazabbas.com/` (with the slash at the end)
+
+Testers who use your client ID: add each one's Google account under **Test users** on the project's OAuth consent screen (or Audience) first (docs/HOSTING.md, Testers).
 
 Save, then copy the client ID (it ends in `.apps.googleusercontent.com`). Google can take a few minutes to apply a new address. Skip to **On each device**.
 

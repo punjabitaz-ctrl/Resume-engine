@@ -110,7 +110,7 @@ Two signals are captured as you work, at no cost:
 Serve the repository root as a static site. Any of these works:
 
 - On your own computer: double-click `start-windows.bat` or `start-mac.command`. Both run `serve.py` (Python 3), which serves the folder at `http://localhost:8000` and opens it. [START-HERE.md](START-HERE.md) is the step-by-step guide for testers, including getting an Anthropic API key.
-- GitHub Pages: repository Settings, Pages, deploy from the `main` branch root
+- The hosted copy at `https://resume.tazabbas.com`, behind a Cloudflare Access sign-in: a Cloudflare Worker that serves only the app's files, deployed with `deploy/cloudflare/Deploy Resume Engine.bat` (or `node deploy/cloudflare/deploy.mjs`). Steps, testers and updates: [docs/HOSTING.md](docs/HOSTING.md).
 - Any static server, such as `npx serve .`
 
 Data is stored per address, so always open the app at the same address. Opening `index.html` straight from the file system blocks PDF upload and stores data apart from the served copy; the app warns when that happens.
@@ -198,10 +198,13 @@ js/               the app code in seventeen ordered files: state, logic, the syn
 sw.js             the service worker for phone alerts (caches nothing)
 manifest.webmanifest, icon-192.png, icon-512.png   lets a phone add the app to its home screen
 app.css           all styles (bundled fonts, nothing loaded from other sites)
-_headers          security headers for the hosted copy on Cloudflare Pages
+_headers          security headers for the hosted copy (no indexing, no framing, the content policy)
+robots.txt        turns away every crawler, GPTBot included, from the hosted copy
+deploy/cloudflare the hosted copy: Worker settings and the double-click deploy (docs/HOSTING.md)
+scripts/site.mjs  makes site/, the lean folder the hosted copy serves
 .github/          a workflow that runs the full test suite on every push
 lib/              bundled third-party libraries (see below)
-docs/             sync setup (SYNC-SETUP.md), the resume standard, interview prep notes, the security review and the tester kit
+docs/             hosting (HOSTING.md), sync setup (SYNC-SETUP.md), the resume standard, interview prep notes, the security review and the tester kit
 START-HERE.md     setup guide for testers running it on their own computer
 serve.py          local server on localhost:8000, started by start-windows.bat or start-mac.command
 tests/            jsdom scripts with a simulated Claude runtime, database and AI providers
