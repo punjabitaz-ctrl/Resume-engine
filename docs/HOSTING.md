@@ -16,7 +16,7 @@ Menu names in Cloudflare move from time to time, so look around if a label diffe
 4. Choose **Save and Deploy**. Cloudflare gives the site an address ending in `.pages.dev`.
 5. Optional: under the project's **Custom domains**, add a subdomain you own.
 
-The `_headers` file in this repository sets the security headers on every page (content policy, no framing, no referrer, microphone only for this site). Nothing else needs configuring.
+The `_headers` file in this repository sets the security headers on every page (content policy, no framing, no referrer, microphone only for this site). Nothing else needs configuring for the app itself. Phone alerts need a tazabbas.com address, Cloudflare Access and one change to the shared push service: see [PHONE-ALERTS.md](PHONE-ALERTS.md).
 
 ## Check after the first deploy
 

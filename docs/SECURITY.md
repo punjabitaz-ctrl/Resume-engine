@@ -62,3 +62,12 @@ Reviewed before the first tester group. Fixed:
 - Success text in the light theme now meets the 4.5 to 1 contrast standard.
 
 Hosting the app at its own https address also removes a localhost risk: every program served at localhost:8000 shares one storage area, so another local tool on that port could read the saved key and data. The local copy remains available; testers who use it should not run other tools on port 8000.
+
+## Alerts and phone alerts (v0.23.0, 9 Dec 2026)
+
+- Alerts are worked out in the page from the user's own data. Settings, snoozes, done marks and learning items are kept in the profile and cleaned on every read (`alCfg`, `learnItems`), so a crafted backup cannot plant markup, odd keys or out-of-range values; every value printed on the page is escaped.
+- Phone alerts are offered only at an https address outside Claude. The page talks only to `/push/*` on its own address (same origin, credentials same-origin, redirects not followed), so the push Worker's Access check and origin check apply. It sends the push address once and then only alert times; tests check that no role, company or name is in any request.
+- The alert text waits on the phone in IndexedDB (`resume-engine-push`), outside the main data, so the service worker can show it while the app is closed. By default it names only the kind of reminder; names are shown only if the user picks that.
+- `sw.js` caches nothing and has no fetch handler, so it cannot serve a stale or tampered copy of the app. It reads only that small store and opens only the app's own address.
+- Turning alerts off, or Delete everything, tells the server to forget the phone, drops the browser's push address and deletes the store.
+- Accepted limit: the push service needs Cloudflare Access on the hosted address, so testers sign in with an email code before the app opens. The push Worker holds at most four phones per app (docs/PHONE-ALERTS.md).

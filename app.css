@@ -289,3 +289,12 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
  nav.tabs a{padding:15px 0 14px}
  input[type=checkbox],input[type=radio]{width:22px!important;height:22px!important}
 }
+/* alerts (0.23.0) */
+.tabs a .tabn{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:99px;background:var(--bad-soft);color:var(--bad);font:700 11px/18px var(--sans);text-align:center;letter-spacing:0}
+.due.al div{align-items:center}
+.due.al .al-acts{margin-left:auto;gap:6px}
+.due.al .al-acts button{padding:4px 10px;font-size:12.5px}
+table.al-set{width:100%;border-collapse:collapse}
+table.al-set th,table.al-set td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:middle}
+table.al-set td label{display:inline-flex;flex-direction:row;align-items:center;gap:6px;margin-right:10px}
+@media (max-width:640px){.due.al .al-acts{margin-left:0;width:100%}table.al-set td{display:block;border-top:0;padding:4px 0}table.al-set tr{display:block;border-top:1px solid var(--line);padding:6px 0}table.al-set thead{display:none}}

@@ -18,7 +18,7 @@ function mk(url,{persist=true}={}){let calls=0;const dom=new JSDOM(html,{runScri
  const go=async h=>{w.location.hash=h;await wait(30);R.render()};
  // 1. the start guide on a fresh copy
  await go('sources');
- ok(view().includes('Start here')&&view().includes('0 of 7 done'),'a fresh copy opens on a seven-step start guide with nothing ticked');
+ ok(view().includes('Start here')&&view().includes('0 of 8 done'),'a fresh copy opens on an eight-step start guide with nothing ticked');
  ok(!d.querySelector('#view .steps'),'the older step strip stays out of the way while the guide is shown');
  ok(!d.querySelector('[data-nag=backup]'),'no backup reminder before there is anything to back up');
  ok(w.__asked===0,'the browser is not asked to keep data before there is any');
@@ -26,7 +26,7 @@ function mk(url,{persist=true}={}){let calls=0;const dom=new JSDOM(html,{runScri
  R.AI.cfg.baseUrl='http://localhost:1/v1';R.AI.cfg.model='m';
  type('#srcText','Sample Person. Ran partner enablement training for reseller sales teams at Acme.');click('[data-act=addSource]');await wait(300);await go('sources');
  ok(S.sources.length===1&&S.sources[0].type==='resume','a resume source is added');
- ok(view().includes('3 of 7 done'),'the guide ticks the engine, the resume and the facts review from the user\u2019s own data');
+ ok(view().includes('3 of 8 done'),'the guide ticks the engine, the resume and the facts review from the user\u2019s own data');
  ok(!!d.querySelector('[data-nag=backup]')&&d.querySelector('[data-nag=backup]').textContent.includes('not downloaded a backup yet'),'once there is work and no backup, a reminder asks for one');
  ok(w.__asked===1&&S.ui.persist==='kept','the first change asks the browser to keep the data, once');
  // 3. Setup shows the state, and the reminder is not repeated there
@@ -36,7 +36,7 @@ function mk(url,{persist=true}={}){let calls=0;const dom=new JSDOM(html,{runScri
  // 4. a locked backup clears the reminder
  type('#bkPass','correct horse battery');type('#bkPass2','correct horse battery');click('[data-act=exportBackup]');await wait(400);
  const p=R.Prefs.get();ok(p.backupAt>0&&!p.changedAt,'a downloaded backup is recorded, with no content kept');
- await go('sources');ok(!d.querySelector('[data-nag=backup]')&&view().includes('4 of 7 done'),'after the backup the reminder goes and the guide ticks the backup step');
+ await go('sources');ok(!d.querySelector('[data-nag=backup]')&&view().includes('4 of 8 done'),'after the backup the reminder goes and the guide ticks the backup step');
  // 5. later changes bring it back after a while, not at once
  R.Store.state('facts');await wait(50);await go('sources');
  ok(!d.querySelector('[data-nag=backup]'),'a fresh change does not nag straight away');

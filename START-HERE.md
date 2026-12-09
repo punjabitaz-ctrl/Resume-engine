@@ -69,6 +69,10 @@ The first time you open the app, a guided tour starts by itself and points at ea
 
 The **Sources** tab opens with a **Start here** list of seven steps. Each step ticks itself when it is done. The test script in TESTER-KIT.md walks through the same steps in more detail.
 
+## Alerts
+
+The **Alerts** tab reminds you to follow up after you apply, to prepare for interviews, to apply to roles you saved and to keep learning. Choose what you want there, add your certifications and learning plans, and tap **These alerts suit me**. On the web address, a phone can also get alerts while the app is closed: open the Alerts tab on the phone and tap **Turn on phone alerts on this device**. On iPhone, add the app to the Home Screen first and open it from there. On a copy run on your own computer, use **Download calendar file** instead.
+
 ## 7. Back up at the end of every session
 
 Browsers can clear stored data on their own, for example when the disk is nearly full. A backup is your safety net.
