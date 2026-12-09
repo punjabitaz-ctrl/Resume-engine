@@ -27,12 +27,16 @@ Menu names in Cloudflare move from time to time, so look around if a label diffe
    - Session duration: a long one, such as 1 month, so opening the app or tapping an alert does not stop at a sign-in every day.
    - Policy: **Allow**, Include, **Emails**: your own address and each tester's address. Leave the login method at **One-time PIN** (a code sent by email), so testers need no Cloudflare account and no password.
    - Save. Open the application again and copy its **Application Audience (AUD) tag** (64 letters and digits). Phone alerts need it later.
-3. **Deploy.** Open the folder `deploy\cloudflare` and double-click **Deploy Resume Engine.bat**. (On a Mac or Linux: `node deploy/cloudflare/deploy.mjs` from the repository folder.)
-   - Press Enter to use `jobs.tazabbas.com`, and answer `y` once the Access application exists.
-   - It checks that nothing else answers at the address, makes `site/`, opens your browser once for the Cloudflare sign-in, and deploys. The deploy adds the custom domain and its DNS record.
-   - Then it checks from outside that the address asks for the Access sign-in. If the app opens without a sign-in, it offers to take it offline at once. Say yes, fix the Access application's domain, and run it again.
-   - `--dry-run` shows every step without changing anything. `--check-only` repeats only the sign-in check.
-4. **Check it yourself.** Open `https://jobs.tazabbas.com` in a private window. The Access sign-in must show, not the app. Sign in with the code Cloudflare emails you: the guided tour starts on an empty copy.
+3. **Connect the repository, once.** Cloudflare then builds and deploys from GitHub by itself every time a change lands on `main`, the same way as LifeOS at dashboard.tazabbas.com. There is nothing to upload or run on your PC.
+   - First merge this hosting branch into `main` (the files Cloudflare needs are `deploy/cloudflare/wrangler.jsonc` and `scripts/site.mjs`).
+   - Workers & Pages, **Create**, **Import a repository**, GitHub, `punjabitaz-ctrl/Resume-engine`. If it is not listed, use the link there to let Cloudflare's GitHub app see it.
+   - Worker name: `resume-engine` (it must match the config).
+   - Build command: `node scripts/site.mjs`
+   - Deploy command: `npx wrangler deploy --config deploy/cloudflare/wrangler.jsonc`
+   - Root directory: leave empty. Production branch: `main`. Builds for other branches: **off**.
+   - Save. The first build adds the custom domain `jobs.tazabbas.com` and its DNS record. If the build log says the domain could not be added, add it in the Worker's settings under Domains and routes as a custom domain, then retry the build.
+   - No PC at hand, or want the extra checks? **Deploy Resume Engine.bat** in `deploy\cloudflare` still works the same way (it checks nothing else answers at the address before, and that the sign-in shows after). On a Mac or Linux: `node deploy/cloudflare/deploy.mjs`. `--dry-run` shows every step without changing anything.
+4. **Check it yourself.** Once the build shows as successful, open `https://jobs.tazabbas.com` in a private window. The Access sign-in must show, not the app. Sign in with the code Cloudflare emails you: the guided tour starts on an empty copy.
 
 ## After the first deploy
 
@@ -58,9 +62,7 @@ Menu names in Cloudflare move from time to time, so look around if a label diffe
 
 ## Updates
 
-Run **Deploy Resume Engine.bat** again from a copy of the newest code. It makes `site/` afresh and redeploys in about a minute. Nobody's data is touched: it lives in each browser, not on the host. Testers get the new version the next time they load the page.
-
-Optional, once you are happy for every change on `main` to go live: let Cloudflare deploy from GitHub by itself. Workers & Pages, the `resume-engine` Worker, Settings, **Build**, connect `punjabitaz-ctrl/Resume-engine`, build command `node scripts/site.mjs`, deploy command `npx wrangler deploy --config deploy/cloudflare/wrangler.jsonc`, root directory empty, production branch `main`, builds for other branches off. GitHub runs the tests on each push, but Cloudflare deploys whether or not they pass, so check the run on GitHub is green before telling testers to reload.
+Merging to `main` is the deploy. Cloudflare makes `site/` afresh and redeploys in a minute or two. Nobody's data is touched: it lives in each browser, not on the host. Testers get the new version the next time they load the page. GitHub runs the tests on each push, but Cloudflare deploys whether or not they pass, so check the run on GitHub is green before telling testers to reload.
 
 ## Roll back or take it offline
 
