@@ -8,6 +8,8 @@ What the host does, and what it does not:
 - It serves `site/`, a lean folder that `node scripts/site.mjs` makes: the page, its scripts and styles, the libraries and fonts, the service worker, the manifest, the icons, `_headers`, `robots.txt` and the licence. Docs, tests, the local start files and package files never go in. `site/` is not committed.
 - Every page answers with `X-Robots-Tag: noindex, nofollow, noarchive` and the security headers in `_headers`. `robots.txt` turns away GPTBot and every other crawler.
 
+**The address is one setting.** The steps below use `resume.tazabbas.com`. The final address is not settled yet (most likely `jobs.tazabbas.com`). To use another one, type it when the deploy asks for the address, and use it in place of `resume.tazabbas.com` in every step here, in the Google entries and in the push setup. Nothing in the app itself names the address.
+
 Menu names in Cloudflare move from time to time, so look around if a label differs slightly. Everything below happens in your own Cloudflare account and is yours to do.
 
 ## What you need
