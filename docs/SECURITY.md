@@ -70,7 +70,7 @@ Hosting the app at its own https address also removes a localhost risk: every pr
 - The alert text waits on the phone in IndexedDB (`resume-engine-push`), outside the main data, so the service worker can show it while the app is closed. By default it names only the kind of reminder; names are shown only if the user picks that.
 - `sw.js` caches nothing and has no fetch handler, so it cannot serve a stale or tampered copy of the app. It reads only that small store and opens only the app's own address.
 - Turning alerts off, or Delete everything, tells the server to forget the phone, drops the browser's push address and deletes the store.
-- Accepted limit: the push service needs Cloudflare Access on the hosted address, so testers sign in with an email code before the app opens. The push Worker holds at most four phones per app (docs/PHONE-ALERTS.md).
+- Accepted limit: the push service needs Cloudflare Access on the hosted address, so testers sign in with an email code before the app opens. The push Worker holds at most 12 phones for Resume Engine (docs/PHONE-ALERTS.md).
 
 ## Sync across devices (v0.24.0, 9 Dec 2026)
 
