@@ -71,3 +71,17 @@ Hosting the app at its own https address also removes a localhost risk: every pr
 - `sw.js` caches nothing and has no fetch handler, so it cannot serve a stale or tampered copy of the app. It reads only that small store and opens only the app's own address.
 - Turning alerts off, or Delete everything, tells the server to forget the phone, drops the browser's push address and deletes the store.
 - Accepted limit: the push service needs Cloudflare Access on the hosted address, so testers sign in with an email code before the app opens. The push Worker holds at most four phones per app (docs/PHONE-ALERTS.md).
+
+## Sync across devices (v0.24.0, 9 Dec 2026)
+
+- Optional, and only in the standalone copy at `http://localhost:8000` or an https address; never inside Claude.
+- **What is in the Drive copy:** the saved data only, as items: each profile field, role, fact, lesson, source, job and resume version, with the time each last changed and a list of deletes from the last 400 days. Nothing else.
+- **What is not in it:** the AI key, the Whisper key, the phone alert subscription, the theme and other settings (`Prefs`), drafts and screen state, the error log, the backup folders, and the sync passphrase. `tests/sync-re.test.js` opens the uploaded copy and checks that no key, passphrase or setting is in it.
+- The copy is locked in the page before upload (AES-256-GCM, PBKDF2-SHA256 with 600,000 rounds, fresh salt and nonce). Google stores it but cannot read it. A wrong passphrase changes nothing on either side.
+- Google sign-in uses the OAuth token flow with the `drive.appdata` scope only, so the app can reach only its own hidden folder. The token stays in memory for about an hour, is taken out of the address bar as the page loads, and is checked against a one-time state value. No client secret is used or stored.
+- On each device the client ID, the passphrase and the sync ledger (fingerprints of the items at the last sync) are kept in this browser's IndexedDB with the rest of the data. They are not synced, not in backups and not in problem reports. **Turn off here** and **Delete everything** remove them.
+- What comes from Drive is untrusted: it goes through `cleanData()` like a loaded backup, ids and profile field names must be plain, prototype keys are dropped, and items that are not objects are ignored.
+- An item changed on the device while a sync runs is left alone and goes up at the next sync. Many items missing at once are not deleted on other devices.
+- New outside addresses in the code: `https://accounts.google.com/o/oauth2/v2/auth` (sign-in, a page navigation) and `https://www.googleapis.com` (Drive calls). The content policy already allowed https connections, and page navigations are not limited by it.
+- Not yet verified: never run against real Google Drive or on a phone. The tests use a stand-in for the Drive calls.
+
