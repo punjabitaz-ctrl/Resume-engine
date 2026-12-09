@@ -5,7 +5,7 @@
 //   node deploy/cloudflare/deploy.mjs --dry-run    (shows every step, changes nothing)
 //   node deploy/cloudflare/deploy.mjs --check-only (only checks that the address asks for the Access sign-in)
 //
-// It asks for the address (resume.tazabbas.com unless you type another), makes sure you have made the Access application first, checks
+// It asks for the address (jobs.tazabbas.com unless you type another), makes sure you have made the Access application first, checks
 // that nothing else already answers at that address, makes the lean site/ folder, signs you in to Cloudflare (your browser opens, once
 // per computer), deploys, and then checks from outside that the address asks for the Access sign-in. If the app answers without a
 // sign-in, it offers to take it offline at once. It reads no secret and writes only site/ and, for another address,
@@ -20,7 +20,7 @@ import { makeSite } from '../../scripts/site.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const BASE_CONFIG = 'wrangler.jsonc';
 export const OTHER_CONFIG = 'wrangler.deploy.jsonc';
-export const DEFAULT_HOST = 'resume.tazabbas.com';
+export const DEFAULT_HOST = 'jobs.tazabbas.com';
 export const WORKER = 'resume-engine';
 export const HOST_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/;
 
@@ -102,7 +102,7 @@ export async function main(argv, deps = {}) {
       const a = await io.ask('Address [' + DEFAULT_HOST + ']: ');
       if (a === null) throw new Error('Stopped: no answer.');
       host = a.trim() ? cleanHost(a) : DEFAULT_HOST;
-      if (!host) say('  An address like resume.tazabbas.com, on a domain in your Cloudflare account.');
+      if (!host) say('  An address like jobs.tazabbas.com, on a domain in your Cloudflare account.');
     }
     if (!host) throw new Error('Stopped after three tries.');
 

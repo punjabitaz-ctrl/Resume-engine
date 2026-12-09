@@ -1,4 +1,4 @@
-// Resume Engine at https://resume.tazabbas.com (0.25.0). Same setup as LifeOS at dashboard.tazabbas.com: a Worker with static assets
+// Resume Engine at https://jobs.tazabbas.com (0.25.0). Same setup as LifeOS at dashboard.tazabbas.com: a Worker with static assets
 // only, no Worker script, nothing runs on the server. It serves the folder `site/` that `node scripts/site.mjs` makes (the app's own
 // files and nothing else). Everyone's data stays in their own browser; their AI requests go from their browser to their own provider.
 // Make the Cloudflare Access application for the address BEFORE the first deploy, so the address is never open (docs/HOSTING.md).
@@ -17,7 +17,7 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
-    { "pattern": "resume.tazabbas.com", "custom_domain": true }
+    { "pattern": "jobs.tazabbas.com", "custom_domain": true }
   ],
   "observability": { "enabled": false }
 }

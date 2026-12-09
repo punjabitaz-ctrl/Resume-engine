@@ -12,18 +12,18 @@ What the push service gets, and nothing else:
 A copy started on your own computer (`http://localhost:8000`) does not offer phone alerts. Everything else on the Alerts tab works there, and **Download calendar file** puts the dated reminders into any calendar app instead.
 
 ## Before you start
-- Resume Engine is live at `https://resume.tazabbas.com` behind its own Access application (docs/HOSTING.md, steps 1 to 4). You have that application's **Application Audience (AUD) tag** (64 letters and digits; Zero Trust, Access, Applications, Resume Engine).
+- Resume Engine is live at `https://jobs.tazabbas.com` behind its own Access application (docs/HOSTING.md, steps 1 to 4). You have that application's **Application Audience (AUD) tag** (64 letters and digits; Zero Trust, Access, Applications, Resume Engine).
 - The push service setup from LifeOS (`Set up phone alerts.bat`, in `deploy/push` of the `lifeos-dash` repository or the push setup zip) and Node 18 or later. Its alert keys are shared by every app, so there is nothing new to generate.
 
 ## Steps (about 10 minutes, all yours)
 Menu names in Cloudflare move from time to time, so look around if a label differs slightly. If you deployed Resume Engine at another address, use it everywhere below.
 
-1. **Check the Access application covers the whole address.** Its domain must be `resume.tazabbas.com` with **no path**, so it also covers `/push/*`. The push Worker refuses every request without a valid Access sign-in for this app's own application.
-2. **Add Resume Engine to the push service.** Double-click `Set up phone alerts.bat` and answer its questions as before for the other apps (an app left empty loses its phone alerts until the next run). When it reaches Resume Engine, type `resume.tazabbas.com` as its address and paste the AUD tag. It adds the route `resume.tazabbas.com/push/*`, stores the tag as `ACCESS_AUD_RESUME`, keeps the alert keys already stored (phones of the other apps stay signed up) and redeploys the push Worker. LifeOS keeps working throughout.
-   - By hand instead: in `deploy/push/wrangler.jsonc` add the route `{ "pattern": "resume.tazabbas.com/push/*", "zone_name": "tazabbas.com" }` and `"resume.tazabbas.com": "resume"` under `vars.APPS`, then `npx wrangler secret put ACCESS_AUD_RESUME --config deploy/push/wrangler.jsonc` and `npx wrangler deploy --config deploy/push/wrangler.jsonc`.
-3. **Check it.** The setup checks each address by itself. To check by hand, open `https://resume.tazabbas.com/push/key` in a private window: the Access sign-in must show first, and after you sign in the page shows `{"key":"..."}`, the same key LifeOS uses. If it shows the key without a sign-in, stop and fix the Access application's domain before anyone turns alerts on.
+1. **Check the Access application covers the whole address.** Its domain must be `jobs.tazabbas.com` with **no path**, so it also covers `/push/*`. The push Worker refuses every request without a valid Access sign-in for this app's own application.
+2. **Add Resume Engine to the push service.** Double-click `Set up phone alerts.bat` and answer its questions as before for the other apps (an app left empty loses its phone alerts until the next run). When it reaches Resume Engine, type `jobs.tazabbas.com` as its address and paste the AUD tag. It adds the route `jobs.tazabbas.com/push/*`, stores the tag as `ACCESS_AUD_RESUME`, keeps the alert keys already stored (phones of the other apps stay signed up) and redeploys the push Worker. LifeOS keeps working throughout.
+   - By hand instead: in `deploy/push/wrangler.jsonc` add the route `{ "pattern": "jobs.tazabbas.com/push/*", "zone_name": "tazabbas.com" }` and `"jobs.tazabbas.com": "resume"` under `vars.APPS`, then `npx wrangler secret put ACCESS_AUD_RESUME --config deploy/push/wrangler.jsonc` and `npx wrangler deploy --config deploy/push/wrangler.jsonc`.
+3. **Check it.** The setup checks each address by itself. To check by hand, open `https://jobs.tazabbas.com/push/key` in a private window: the Access sign-in must show first, and after you sign in the page shows `{"key":"..."}`, the same key LifeOS uses. If it shows the key without a sign-in, stop and fix the Access application's domain before anyone turns alerts on.
 4. **On an Android phone:**
-   1. Open `https://resume.tazabbas.com` in Chrome and sign in.
+   1. Open `https://jobs.tazabbas.com` in Chrome and sign in.
    2. Optional: Chrome menu, **Install app** (or Add to Home screen), then open it from the home screen.
    3. Open the **Alerts** tab. Under **Phone alerts**, choose the alert hour and what an alert shows.
    4. Tap **Turn on phone alerts on this device**, then **Allow**.

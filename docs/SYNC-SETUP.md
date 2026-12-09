@@ -14,7 +14,7 @@ Resume Engine can keep your fact base, jobs and resumes the same on every device
 ## Where it works
 
 - The copy on your computer, started with `start-windows.bat` or `start-mac.command` at `http://localhost:8000`. Always open it at `localhost`, as the start files do: `127.0.0.1:8000` is a different address to Google.
-- The hosted copy at `https://resume.tazabbas.com` (docs/HOSTING.md), once it is deployed. That is what lets a phone and a computer sync: a phone cannot open your computer's `localhost`. Until it is deployed, sync works between computers that each run the local copy.
+- The hosted copy at `https://jobs.tazabbas.com` (docs/HOSTING.md), once it is deployed. That is what lets a phone and a computer sync: a phone cannot open your computer's `localhost`. Until it is deployed, sync works between computers that each run the local copy.
 - Not inside Claude, and not when `index.html` is opened straight from a folder.
 
 ## Reuse the Google project from LifeOS and Wellness sync
@@ -28,8 +28,8 @@ For the copy on your computer:
 
 For the hosted copy (if you deploy it at another address, use that one):
 
-- Authorised JavaScript origins: `https://resume.tazabbas.com`
-- Authorised redirect URIs: `https://resume.tazabbas.com/` (with the slash at the end)
+- Authorised JavaScript origins: `https://jobs.tazabbas.com`
+- Authorised redirect URIs: `https://jobs.tazabbas.com/` (with the slash at the end)
 
 Testers who use your client ID: add each one's Google account under **Test users** on the project's OAuth consent screen (or Audience) first (docs/HOSTING.md, Testers).
 

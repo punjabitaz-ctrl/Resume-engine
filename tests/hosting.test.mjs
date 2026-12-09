@@ -52,7 +52,7 @@ test('the Worker settings: static assets only, one custom domain, nothing outsid
   assert.strictEqual(w.assets.directory, '../../site');
   assert.strictEqual(w.workers_dev, false);
   assert.strictEqual(w.preview_urls, false);
-  assert.deepStrictEqual(w.routes, [{ pattern: 'resume.tazabbas.com', custom_domain: true }]);
+  assert.deepStrictEqual(w.routes, [{ pattern: 'jobs.tazabbas.com', custom_domain: true }]);
   const other = D.readBase(D.configFor(read('deploy/cloudflare/wrangler.jsonc'), 'jobs.example.com'));
   assert.deepStrictEqual(other.routes, [{ pattern: 'jobs.example.com', custom_domain: true }]);
   assert.strictEqual(other.workers_dev, false);
@@ -67,12 +67,12 @@ test('the page can be installed behind the Access sign-in', () => {
 });
 
 test('addresses and answers', () => {
-  assert.strictEqual(D.cleanHost('https://Resume.TazAbbas.com/'), 'resume.tazabbas.com');
-  assert.strictEqual(D.cleanHost('resume.tazabbas.com/#x'), 'resume.tazabbas.com');
+  assert.strictEqual(D.cleanHost('https://Jobs.TazAbbas.com/'), 'jobs.tazabbas.com');
+  assert.strictEqual(D.cleanHost('jobs.tazabbas.com/#x'), 'jobs.tazabbas.com');
   assert.strictEqual(D.cleanHost('tazabbas.com'), '', 'the bare domain holds the main site');
   assert.strictEqual(D.cleanHost('not an address'), '');
   assert.strictEqual(D.yes('Y'), true); assert.strictEqual(D.yes(''), false); assert.strictEqual(D.yes('', true), true); assert.strictEqual(D.yes('n', true), false);
-  const acc = 'https://taz.cloudflareaccess.com/cdn-cgi/access/login/resume.tazabbas.com';
+  const acc = 'https://taz.cloudflareaccess.com/cdn-cgi/access/login/jobs.tazabbas.com';
   assert.ok(D.judgeBefore(0, '').go);
   assert.ok(D.judgeBefore(302, acc).go);
   assert.ok(!D.judgeBefore(200, '').go);
@@ -101,7 +101,7 @@ function run(answers, answersAt, opts = {}) {
   };
   return { deps, said, calls, writes, built: () => built };
 }
-const ACC = [302, 'https://taz.cloudflareaccess.com/cdn-cgi/access/login/resume.tazabbas.com'];
+const ACC = [302, 'https://taz.cloudflareaccess.com/cdn-cgi/access/login/jobs.tazabbas.com'];
 
 test('first deploy: nothing at the address, then it asks for the sign-in', async () => {
   const r = run(['', 'y'], ['down', 'down', ACC]);
@@ -110,7 +110,7 @@ test('first deploy: nothing at the address, then it asks for the sign-in', async
   assert.deepStrictEqual(r.calls, ['whoami', 'deploy --config wrangler.jsonc']);
   assert.deepStrictEqual(r.writes, {});
   assert.ok(r.said.some((s) => /asks for the Access sign-in/.test(s)));
-  assert.ok(r.said.some((s) => /https:\/\/resume\.tazabbas\.com\/ to its redirect URIs/.test(s)));
+  assert.ok(r.said.some((s) => /https:\/\/jobs\.tazabbas\.com\/ to its redirect URIs/.test(s)));
 });
 
 test('no Access application yet: stops before touching anything', async () => {

@@ -1,4 +1,4 @@
-# Hosting Resume Engine at resume.tazabbas.com (0.25.0)
+# Hosting Resume Engine at jobs.tazabbas.com (0.25.0)
 
 The hosted copy is how Resume Engine reaches your phone, syncs between phone and computer, sends phone alerts, and opens for testers without anything to install. It sits behind a Cloudflare Access sign-in, the same way as LifeOS at dashboard.tazabbas.com and Ppl at ppl.tazabbas.com.
 
@@ -8,7 +8,7 @@ What the host does, and what it does not:
 - It serves `site/`, a lean folder that `node scripts/site.mjs` makes: the page, its scripts and styles, the libraries and fonts, the service worker, the manifest, the icons, `_headers`, `robots.txt` and the licence. Docs, tests, the local start files and package files never go in. `site/` is not committed.
 - Every page answers with `X-Robots-Tag: noindex, nofollow, noarchive` and the security headers in `_headers`. `robots.txt` turns away GPTBot and every other crawler.
 
-**The address is one setting.** The steps below use `resume.tazabbas.com`. The final address is not settled yet (most likely `jobs.tazabbas.com`). To use another one, type it when the deploy asks for the address, and use it in place of `resume.tazabbas.com` in every step here, in the Google entries and in the push setup. Nothing in the app itself names the address.
+**The address is one setting.** Resume Engine's address is `jobs.tazabbas.com`, and the deploy offers it when you press Enter. To use another one, type it when the deploy asks for the address, and use it in place of `jobs.tazabbas.com` in every step here, in the Google entries and in the push setup. Nothing in the app itself names the address.
 
 Menu names in Cloudflare move from time to time, so look around if a label differs slightly. Everything below happens in your own Cloudflare account and is yours to do.
 
@@ -23,25 +23,25 @@ Menu names in Cloudflare move from time to time, so look around if a label diffe
 1. **Check the address is free.** In the DNS records for tazabbas.com, check that no record is named `resume`. If one exists, stop and find out what it is for before changing anything. To use another address, use it everywhere below; the deploy asks for it.
 2. **Make the Access application first**, so the address is never open:
    - Zero Trust, Access, Applications, **Add an application**, **Self-hosted**.
-   - Name: Resume Engine. Domain: `resume.tazabbas.com` with **no path**, so the sign-in also covers phone alerts on `/push/*`.
+   - Name: Resume Engine. Domain: `jobs.tazabbas.com` with **no path**, so the sign-in also covers phone alerts on `/push/*`.
    - Session duration: a long one, such as 1 month, so opening the app or tapping an alert does not stop at a sign-in every day.
    - Policy: **Allow**, Include, **Emails**: your own address and each tester's address. Leave the login method at **One-time PIN** (a code sent by email), so testers need no Cloudflare account and no password.
    - Save. Open the application again and copy its **Application Audience (AUD) tag** (64 letters and digits). Phone alerts need it later.
 3. **Deploy.** Open the folder `deploy\cloudflare` and double-click **Deploy Resume Engine.bat**. (On a Mac or Linux: `node deploy/cloudflare/deploy.mjs` from the repository folder.)
-   - Press Enter to use `resume.tazabbas.com`, and answer `y` once the Access application exists.
+   - Press Enter to use `jobs.tazabbas.com`, and answer `y` once the Access application exists.
    - It checks that nothing else answers at the address, makes `site/`, opens your browser once for the Cloudflare sign-in, and deploys. The deploy adds the custom domain and its DNS record.
    - Then it checks from outside that the address asks for the Access sign-in. If the app opens without a sign-in, it offers to take it offline at once. Say yes, fix the Access application's domain, and run it again.
    - `--dry-run` shows every step without changing anything. `--check-only` repeats only the sign-in check.
-4. **Check it yourself.** Open `https://resume.tazabbas.com` in a private window. The Access sign-in must show, not the app. Sign in with the code Cloudflare emails you: the guided tour starts on an empty copy.
+4. **Check it yourself.** Open `https://jobs.tazabbas.com` in a private window. The Access sign-in must show, not the app. Sign in with the code Cloudflare emails you: the guided tour starts on an empty copy.
 
 ## After the first deploy
 
 1. **Google Drive sync.** In the Google Cloud project that LifeOS, Wellness and Ppl sync use, open **APIs and Services**, **Credentials**, the Web application OAuth client, and add:
-   - Authorised JavaScript origins: `https://resume.tazabbas.com`
-   - Authorised redirect URIs: `https://resume.tazabbas.com/` (with the slash at the end)
+   - Authorised JavaScript origins: `https://jobs.tazabbas.com`
+   - Authorised redirect URIs: `https://jobs.tazabbas.com/` (with the slash at the end)
    - Keep the `http://localhost:8000` entries for the copy on your computer. Save. Google can take a few minutes to apply a new address. The rest of the sync setup is in [SYNC-SETUP.md](SYNC-SETUP.md).
-2. **Phone alerts.** Run the push service setup again (`Set up phone alerts.bat` in the LifeOS push setup). When it asks for Resume Engine's address, type `resume.tazabbas.com`, then paste the AUD tag from step 2. Details in [PHONE-ALERTS.md](PHONE-ALERTS.md).
-3. **Your phone.** Open `https://resume.tazabbas.com` in Chrome and sign in with the emailed code. Then the Chrome menu, **Install app** (or Add to Home screen). On an iPhone: Safari, Share, **Add to Home Screen**.
+2. **Phone alerts.** Run the push service setup again (`Set up phone alerts.bat` in the LifeOS push setup). When it asks for Resume Engine's address, type `jobs.tazabbas.com`, then paste the AUD tag from step 2. Details in [PHONE-ALERTS.md](PHONE-ALERTS.md).
+3. **Your phone.** Open `https://jobs.tazabbas.com` in Chrome and sign in with the emailed code. Then the Chrome menu, **Install app** (or Add to Home screen). On an iPhone: Safari, Share, **Add to Home Screen**.
 4. **Move your data, if you already use the local copy.** Browser storage belongs to one address, so the hosted copy starts empty. Either set up Drive sync on both, or back up on the local copy (Setup, Back up) and restore on the hosted one.
 
 ## Testers
@@ -53,7 +53,7 @@ Menu names in Cloudflare move from time to time, so look around if a label diffe
 - **Phone alerts** are shared at this address: at most 12 phones in all (PHONE-ALERTS.md).
 - **Drive sync for testers** needs a Google client ID. Two ways, your choice:
   - Share yours: on the Google project's **OAuth consent screen** (or Audience), add each tester's Google account under **Test users** (up to 100), then send them the client ID. Each tester's sync file goes into their own Drive, locked with their own passphrase. Google shows them a warning that the app is unverified and names your project.
-  - Or each tester makes their own Google project with SYNC-SETUP.md, using `https://resume.tazabbas.com` as the address.
+  - Or each tester makes their own Google project with SYNC-SETUP.md, using `https://jobs.tazabbas.com` as the address.
 - Cloudflare Zero Trust's free plan covers up to 50 people.
 
 ## Updates
@@ -65,7 +65,7 @@ Optional, once you are happy for every change on `main` to go live: let Cloudfla
 ## Roll back or take it offline
 
 - **Roll back:** Workers & Pages, `resume-engine`, Deployments, pick an earlier one and roll back. Data saved by a newer version is checked and cleaned on load, but back up first if a release changed how data is stored (CHANGELOG.md).
-- **Offline:** Workers & Pages, `resume-engine`, Settings, Domains and routes, remove `resume.tazabbas.com`; or delete the Worker. Everyone's data stays in their browser and comes back when the address does.
+- **Offline:** Workers & Pages, `resume-engine`, Settings, Domains and routes, remove `jobs.tazabbas.com`; or delete the Worker. Everyone's data stays in their browser and comes back when the address does.
 
 ## Not tried yet
 
