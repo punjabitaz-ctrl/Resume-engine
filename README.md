@@ -1,4 +1,4 @@
-# Jobs (formerly Resume Engine)
+# Work (formerly Jobs and Resume Engine)
 
 A browser app that builds a reusable fact base from your career material and writes a tailored, ATS-safe resume for each job posting.
 
@@ -118,7 +118,7 @@ Two signals are captured as you work, at no cost:
 Serve the repository root as a static site. Any of these works:
 
 - On your own computer: double-click `start-windows.bat` or `start-mac.command`. Both run `serve.py` (Python 3), which serves the folder at `http://localhost:8000` and opens it. [START-HERE.md](START-HERE.md) is the step-by-step guide for testers, including getting an Anthropic API key.
-- The hosted copy at `https://jobs.tazabbas.com`, behind a Cloudflare Access sign-in: a Cloudflare Worker that serves only the app's files, deployed with `deploy/cloudflare/Deploy Jobs.bat` (or `node deploy/cloudflare/deploy.mjs`). Steps, testers and updates: [docs/HOSTING.md](docs/HOSTING.md).
+- The hosted copy at `https://work.tazabbas.com`, behind a Cloudflare Access sign-in: a Cloudflare Worker that serves only the app's files, deployed with `deploy/cloudflare/Deploy Work.bat` (or `node deploy/cloudflare/deploy.mjs`). Steps, testers and updates: [docs/HOSTING.md](docs/HOSTING.md).
 - Any static server, such as `npx serve .`
 
 Data is stored per address, so always open the app at the same address. Opening `index.html` straight from the file system blocks PDF upload and stores data apart from the served copy; the app warns when that happens.

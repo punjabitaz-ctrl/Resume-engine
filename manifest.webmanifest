@@ -1,6 +1,6 @@
 {
-  "name": "Jobs",
-  "short_name": "Jobs",
+  "name": "Work",
+  "short_name": "Work",
   "description": "Tailored resumes, interview prep and job-search alerts. Your data stays in this browser.",
   "start_url": "./#dash",
   "scope": "./",

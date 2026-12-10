@@ -152,7 +152,7 @@ test('what comes from Drive is cleaned like a loaded backup', () => {
 
 // ---------- two devices through the stand-in Drive ----------
 function device(drive, st) {
-  const core = SyncCore.create({ app: 'resume-engine', fileName: 'resume-engine-sync.json', label: 'Jobs', autoConsume: false });
+  const core = SyncCore.create({ app: 'resume-engine', fileName: 'resume-engine-sync.json', label: 'Work', autoConsume: false });
   core.useFetch(drive.fetch);
   core.setToken(TOKEN, 3600);
   const d = { S: st, core, ledger: null, held: 0, last: null };

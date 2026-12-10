@@ -1,4 +1,4 @@
-# Start here: Jobs
+# Start here: Work
 
 Thanks for testing. This takes about 15 minutes the first time. You need:
 
@@ -50,7 +50,7 @@ The app talks to Claude through Anthropic's API. A Claude.ai subscription (Pro) 
 
 1. Go to **platform.claude.com** and sign up or log in.
 2. Add credit: open **Billing**, choose **Buy credits** and buy the smallest amount it offers. Leave **auto-reload** off. That way your prepaid credit is your spending limit, and the key can never spend more.
-3. Create a key: open **API keys** (under Settings), choose **Create key**, name it `Jobs` and copy it. It is shown only once, so paste it somewhere safe for a minute. Menu names can move, so look around if a label is slightly different.
+3. Create a key: open **API keys** (under Settings), choose **Create key**, name it `Work` and copy it. It is shown only once, so paste it somewhere safe for a minute. Menu names can move, so look around if a label is slightly different.
 
 Treat the key like a password. Do not email it or paste it into a problem report.
 

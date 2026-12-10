@@ -61,7 +61,7 @@ Send your answers to the private contact above.
 
 ## Terms of use
 
-- Jobs is free test software, provided as is during a private test.
+- Work is free test software, provided as is during a private test.
 - It does not guarantee interviews or offers, and it is not career, legal or financial advice.
 - You are responsible for checking everything it writes before you send it. Every number waits for your confirmation, and that confirmation is yours.
 - Only add information you have the right to share. Leave out confidential details about past employers, clients and colleagues.

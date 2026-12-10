@@ -38,7 +38,7 @@ const boot=(opt={})=>new JSDOM(html,{runScripts:'dangerously',url:'http://localh
  w.location.hash='data';await wait(30);R.render();
  ok(!d.querySelector('#view').innerHTML.includes('issues/new')&&!/GitHub issue/.test(d.querySelector('#view').textContent),'Setup no longer sends testers to a public GitHub issue');
  S.ui.draft.fbText='PDF upload stopped.';const link=d.querySelector('[data-issue]');link.addEventListener('click',e=>e.preventDefault());link.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true}));
- const href=decodeURIComponent(link.href);ok(href.startsWith('mailto:hello@tazabbas.com?subject=Jobs problem: PDF upload stopped.')&&href.includes('Version: '+R.APP_VERSION)&&link.href.length<2600,'Email this report opens the tester’s own mail, addressed privately, with the report filled in');
+ const href=decodeURIComponent(link.href);ok(href.startsWith('mailto:hello@tazabbas.com?subject=Work problem: PDF upload stopped.')&&href.includes('Version: '+R.APP_VERSION)&&link.href.length<2600,'Email this report opens the tester’s own mail, addressed privately, with the report filled in');
  // http only to this computer
  const base=d.querySelector('#aiBase');base.value='http://192.168.1.20:1234/v1';base.dispatchEvent(new w.Event('change',{bubbles:true}));ok(R.AI.cfg.baseUrl!=='http://192.168.1.20:1234/v1'&&/only for a server on this computer/.test(d.querySelector('#toast').textContent),'a plain http address on another machine is refused with a reason');
  base.value='http://localhost:11434/v1';base.dispatchEvent(new w.Event('change',{bubbles:true}));ok(R.AI.cfg.baseUrl==='http://localhost:11434/v1','a local model address is accepted');

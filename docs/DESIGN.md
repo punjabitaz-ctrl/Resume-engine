@@ -1,6 +1,6 @@
 # Shared design language, v1.1
 
-One look, feel and flow for Jobs (formerly Resume Engine), ChannelVu and the LifeOS dashboard. The values live in `tokens.css`; each app keeps its own copy in its own format (plain CSS, Tailwind theme, single-file build), so change them here first and then in each app.
+One look, feel and flow for Work (formerly Resume Engine), ChannelVu and the LifeOS dashboard. The values live in `tokens.css`; each app keeps its own copy in its own format (plain CSS, Tailwind theme, single-file build), so change them here first and then in each app.
 
 **What changed in v1.1 (Taz, Nov 25):** gold is the main button in both themes, because it is easier to find in light and dark. Every app gets an Auto, Light and Dark switch. More life: a navy top bar, a navy welcome card on the Overview with a faint gold glow, a colour per section, icon tiles and small trend lines on the key numbers.
 

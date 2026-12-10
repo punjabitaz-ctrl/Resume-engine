@@ -23,7 +23,7 @@ const reply=o=>({ok:true,headers:{get:()=>'application/json'},json:async()=>({ch
  const set=(sel,v,ev='input')=>{const el=d.querySelector(sel);el.value=v;el.dispatchEvent(new w.Event(ev,{bubbles:true}))};
  const change=(sel,v)=>set(sel,v,'change');
  // 1. tour starts by itself on a fresh copy
- ok(!!d.querySelector('#tour .tour-card')&&d.querySelector('#tour').textContent.includes('Welcome to Jobs'),'a new user is greeted by the guided tour');
+ ok(!!d.querySelector('#tour .tour-card')&&d.querySelector('#tour').textContent.includes('Welcome to Work'),'a new user is greeted by the guided tour');
  ok(R.Tour.size()<=8&&R.TOUR.length<=8,'the getting-started guide has 8 steps or fewer ('+R.TOUR.length+')');
  click('[data-tour=next]');await wait(30);ok(w.location.hash==='#data'&&d.querySelector('#tour').textContent.includes('Connect your AI engine')&&!d.querySelector('#tour .tour-ring').hidden,'the guide opens Settings and rings the AI engine card');
  const kt=d.querySelector('#tour').textContent;ok(kt.includes('platform.claude.com')&&kt.includes('Billing')&&kt.includes('API keys')&&kt.includes('Test connection'),'the AI step says where to get a key, how to add credit and how to test it');

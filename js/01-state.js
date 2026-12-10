@@ -7,7 +7,7 @@ const TABS=[['dash','Overview'],['alerts','Alerts'],['sources','Sources'],['fact
 const SECTIONS=[['home','Home',['dash','alerts']],['profile','Profile',['sources','facts','wins','interview','memory']],['apply','Apply',['jobs','tailor','calls']],['interview','Interview',['prep','practice']],['settings','Settings',['data']]];
 const KINDS=['win','achievement','responsibility','skill','project','education','certification','award','summary','other'];
 const STATUSES=['Saved','Applied','Interview','Offer','Rejected','No response'];
-const APP_VERSION='0.26.1';
+const APP_VERSION='0.27.0';
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
 const REPO='https://github.com/punjabitaz-ctrl/Resume-engine',REPORT_TO='hello@tazabbas.com';
 /* Plain http is allowed only to this computer (a local model or Whisper server); everything else must be https. */
@@ -17,7 +17,7 @@ const localHttp=u=>/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(Strin
    2. A content security policy: scripts may come only from this site's own files, never from injected markup. Connections stay open
       because the AI address is the user's choice. Skipped for file:// pages, where browsers cannot match a page's own files. */
 if(!IN_CLAUDE){
- if(window.top!==window.self){document.documentElement.textContent='';throw new Error('Jobs does not run inside another page.')}
+ if(window.top!==window.self){document.documentElement.textContent='';throw new Error('Work does not run inside another page.')}
  if(location.protocol!=='file:'){const m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'";document.head.appendChild(m)}
 }
 /* Keys never leave through an error message, a log line or a report. */

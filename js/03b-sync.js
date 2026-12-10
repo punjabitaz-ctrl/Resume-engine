@@ -1,7 +1,7 @@
 "use strict";
 /* ---------- sync across devices (0.24.0) ----------
    Keeps the fact base, jobs and resumes the same on every device through the user's own Google Drive. The Drive work, the lock and
-   the merge are in 03a-sync-core.js (shared with Ppl, Work, Life and modelled on Wellness 1.2). This file maps Jobs' data (the app was called Resume Engine)
+   the merge are in 03a-sync-core.js (shared with Ppl, Work, Life and modelled on Wellness 1.2). This file maps Work's data (the app was called Resume Engine, then Jobs)
    to sync items and back, and runs the sync in the page.
 
    What syncs: only the saved data in DATA_KEYS. Each profile field is its own item ("profile:<field>") so a setting changed on one
@@ -78,7 +78,7 @@ function resumeSyncKit(o){
 function driveSyncController(){
  const kit=resumeSyncKit({SyncCore,cleanData,uid});
  // Created as the page loads, so a Google sign-in answer in the address is taken (and removed) before anything reads the address.
- const core=IN_CLAUDE||!window.SyncCore?null:SyncCore.create({app:'resume-engine',fileName:'resume-engine-sync.json',label:'Jobs'});
+ const core=IN_CLAUDE||!window.SyncCore?null:SyncCore.create({app:'resume-engine',fileName:'resume-engine-sync.json',label:'Work'});
  const TAP='resume-engine.sync.tap';
  const typing=()=>{const a=document.activeElement;return !!a&&a!==document.body&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))};
  const ago=ms=>{const m=Math.round((Date.now()-ms)/60000);if(m<1)return 'just now';if(m<60)return m+(m===1?' minute':' minutes')+' ago';const h=Math.round(m/60);if(h<36)return h+(h===1?' hour':' hours')+' ago';const d=Math.round(h/24);return d+' days ago'};

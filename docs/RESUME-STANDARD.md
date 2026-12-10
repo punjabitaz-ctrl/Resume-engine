@@ -1,6 +1,6 @@
 # Resume standard
 
-The rules Jobs writes to and checks against, with where each comes from. Reviewed November 2026.
+The rules Work writes to and checks against, with where each comes from. Reviewed November 2026.
 
 Read this first: most published advice on tracking systems comes from vendors and career sites, and the evidence behind it is uneven. Rules below are marked **firm** where independent sources agree, and **judgment** where the evidence is thin or disputed.
 

@@ -10,7 +10,7 @@ if %errorlevel%==0 (
   python serve.py
   goto end
 )
-echo Python is not installed, so Jobs cannot start.
+echo Python is not installed, so Work cannot start.
 echo Install it from python.org (see START-HERE), then double-click this file again.
 pause
 :end
