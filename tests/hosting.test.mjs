@@ -52,7 +52,7 @@ test('the Worker settings: static assets only, custom domains only, nothing outs
   assert.strictEqual(w.assets.directory, '../../site');
   assert.strictEqual(w.workers_dev, false);
   assert.strictEqual(w.preview_urls, false);
-  assert.deepStrictEqual(w.routes, [{ pattern: 'work.tazabbas.com', custom_domain: true }, { pattern: 'jobs.tazabbas.com', custom_domain: true }]);
+  assert.deepStrictEqual(w.routes, [{ pattern: 'work.tazabbas.com', custom_domain: true }]);
   const other = D.readBase(D.configFor(read('deploy/cloudflare/wrangler.jsonc'), 'jobs.example.com'));
   assert.deepStrictEqual(other.routes, [{ pattern: 'jobs.example.com', custom_domain: true }]);
   assert.strictEqual(other.workers_dev, false);
