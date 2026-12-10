@@ -204,7 +204,7 @@ js/               the app code in seventeen ordered files: state, logic, the syn
                   sync, AI engine, prompts, actions, export, repair, views, wins, interview
                   prep, coaching (mock interview, outreach, calls), guided tour, alerts, events
 sw.js             the service worker for phone alerts (caches nothing)
-manifest.webmanifest, icon-192.png, icon-512.png   lets a phone add the app to its home screen
+manifest.webmanifest, icon-*.png               the app icon (briefcase); lets a phone add the app to its home screen
 app.css           all styles (bundled fonts, nothing loaded from other sites)
 _headers          security headers for the hosted copy (no indexing, no framing, the content policy)
 robots.txt        turns away every crawler, GPTBot included, from the hosted copy

@@ -2,6 +2,10 @@
 
 Earlier versions are described in their commit messages.
 
+## 0.26.1 (10 Dec 2026): a business-like icon
+
+- New app icon: a cream briefcase with a gold clasp on navy, in place of the paper sheet. It shows on the home screen, in phone alerts and, new, in the browser tab.
+
 ## 0.26.0 (10 Dec 2026): Jobs, with simpler menus
 
 - The app is now called **Jobs**, the name of its address (jobs.tazabbas.com): header, tab title, home-screen name, alerts, calendar file, guide and docs. The repository, the Worker and every stored key keep their old names, so saved data, sync and alerts carry on unchanged.
