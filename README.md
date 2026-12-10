@@ -161,6 +161,10 @@ Settings > **Sync across devices** keeps your fact base, jobs and resumes the sa
 - It works in the copy on your computer (`http://localhost:8000`) and at a hosted https address, not inside Claude. No hosted address is set up yet, so for now it keeps computers that each run the local copy in step.
 - One-time Google setup: [docs/SYNC-SETUP.md](docs/SYNC-SETUP.md).
 
+### Feed Dashboard
+
+Settings > **Feed Dashboard** sends a short list of your jobs (company, title, status, the days added and applied, how many resume versions) to Dashboard after each sync, locked with the hub code that Dashboard makes. Never the job description, link, fact base, resumes or keys. It uses the same Google sign-in as sync. Format: [docs/HUB-FEED.md](docs/HUB-FEED.md).
+
 ### Inside Claude (optional)
 
 The same file also runs as a Claude artifact. Pages inside Claude cannot reach outside services, so API keys and local models are unavailable there; that copy uses each viewer's own Claude account instead. Declare these capabilities:

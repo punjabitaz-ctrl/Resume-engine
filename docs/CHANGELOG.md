@@ -2,6 +2,13 @@
 
 Earlier versions are described in their commit messages.
 
+## 0.28.0 (10 Dec 2026): Feed Dashboard
+
+- New card in Settings, **Feed Dashboard**: tick Send to Dashboard and paste the hub code from Dashboard (Settings, Connected apps). After each sync that changed something, Work sends Dashboard a short list of your jobs, so Dashboard's Job search area shows where each application stands.
+- What is sent: company, title, status, the day added, the day you applied and how many resume versions each job has (newest 500). Never the job description, the job link, your fact base, resumes, notes or keys.
+- The file sits in the same hidden Drive folder as the sync copy, locked with the hub code, so only Dashboard can open it, and Dashboard only reads it. Send now and Remove the feed from Drive are on the card. The format is in docs/HUB-FEED.md.
+- The hub code and the feed settings stay on this device: not synced, not in backups or problem reports. Delete everything clears them.
+
 ## 0.27.1 (10 Dec 2026): work.tazabbas.com only
 
 - The move to work.tazabbas.com is finished, so the Worker no longer serves jobs.tazabbas.com.

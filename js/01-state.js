@@ -7,7 +7,7 @@ const TABS=[['dash','Overview'],['alerts','Alerts'],['sources','Sources'],['fact
 const SECTIONS=[['home','Home',['dash','alerts']],['profile','Profile',['sources','facts','wins','interview','memory']],['apply','Apply',['jobs','tailor','calls']],['interview','Interview',['prep','practice']],['settings','Settings',['data']]];
 const KINDS=['win','achievement','responsibility','skill','project','education','certification','award','summary','other'];
 const STATUSES=['Saved','Applied','Interview','Offer','Rejected','No response'];
-const APP_VERSION='0.27.1';
+const APP_VERSION='0.28.0';
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
 const REPO='https://github.com/punjabitaz-ctrl/Resume-engine',REPORT_TO='hello@tazabbas.com';
 /* Plain http is allowed only to this computer (a local model or Whisper server); everything else must be https. */
