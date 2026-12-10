@@ -3,7 +3,7 @@ const {JSDOM}=require('jsdom');const fs=require('fs');const path=require('path')
 const html=require('./load')();const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 (async()=>{const prompts=[];
- const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://tester.example/',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.TextDecoder=TextDecoder;w.Element.prototype.scrollIntoView=()=>{};
+ const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://tester.example/#sources',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.TextDecoder=TextDecoder;w.Element.prototype.scrollIntoView=()=>{};
   w.fetch=async(u,o)=>{const p=JSON.parse(o.body).messages[0].content;prompts.push(p);const S=w.__re.S;
    const out=p.startsWith('You are coaching')?{questions:[{q:'How much revenue did the distributor bring in the first year?',field:'result'},{q:'How many people were on the team?',field:'situation'},{q:'Bad field',field:'nonsense'}]}
     :{headline:'Channel leader',summary:'Builds distribution channels.',skills:[{group:'Core',items:['Salesforce']}],experience:[{roleId:'r1',bullets:[{text:'Signed Ingram Micro as the first national distributor in 5 months, adding 40 resellers',facts:[w.__re.wins()[0].id]}]}],education:[{text:'B.S.'}],gaps:[]};
@@ -16,7 +16,7 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
  const click=sel=>{const el=d.querySelector(sel);if(!el)throw new Error('no '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}))};
  const type=(sel,v)=>{const el=d.querySelector(sel);if(!el)throw new Error('no '+sel);el.value=v;el.dispatchEvent(new w.Event('input',{bubbles:true}))};
  w.location.hash='wins';await wait(30);R.render();
- ok(d.querySelectorAll('#tabs a').length===13&&d.querySelector('#tabs a[aria-current]').textContent.includes('Wins'),'Wins has its own tab');
+ ok(d.querySelector('#nav a[aria-current]').textContent.includes('Profile')&&d.querySelector('#tabs a[aria-current]').textContent.includes('Wins'),'Wins has its own tab under Profile');
  ok(d.body.textContent.includes('1 accomplishment from your sources to build out')&&d.body.textContent.includes('0 of 3'),'one-line accomplishments are offered for building out, and roles show how many wins they still need');
  // build a win from an existing fact
  click('[data-act=newWin][data-id=f1]');

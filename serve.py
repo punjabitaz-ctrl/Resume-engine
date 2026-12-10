@@ -1,4 +1,4 @@
-"""Start Resume Engine on this computer.
+"""Start Jobs on this computer.
 
 Serves this folder at http://localhost:8000 and opens it in your browser.
 Only this computer can reach it. Close this window (or press Ctrl+C) to stop.
@@ -39,7 +39,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 def already_running():
     try:
         with urllib.request.urlopen(CHECK, timeout=2) as r:
-            return b"Resume Engine" in r.read(4000)
+            head = r.read(4000)
+            return b'name="application-name" content="Jobs"' in head or b"Resume Engine" in head
     except Exception:
         return False
 
@@ -50,16 +51,16 @@ def main():
         httpd = http.server.ThreadingHTTPServer((HOST, PORT), Handler)
     except OSError:
         if already_running():
-            print("Resume Engine is already running. Opening it in your browser.")
+            print("Jobs is already running. Opening it in your browser.")
             webbrowser.open(URL)
             time.sleep(2)
             return 0
-        print("Port %d is used by another program, so Resume Engine cannot start." % PORT)
+        print("Port %d is used by another program, so Jobs cannot start." % PORT)
         print("Close that program, or restart the computer, then try again.")
         input("Press Enter to close this window.")
         return 1
     threading.Timer(1.0, lambda: webbrowser.open(URL)).start()
-    print("Resume Engine is running at " + URL)
+    print("Jobs is running at " + URL)
     print("Keep this window open while you use the app. Close it when you are done.")
     try:
         httpd.serve_forever()

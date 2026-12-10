@@ -1,4 +1,4 @@
-# Resume Engine
+# Jobs (formerly Resume Engine)
 
 A browser app that builds a reusable fact base from your career material and writes a tailored, ATS-safe resume for each job posting.
 
@@ -6,21 +6,29 @@ It is one HTML file plus four bundled libraries. There is no server and nothing 
 
 ## What it does
 
-| Tab | Job |
+Five sections in one bar (at the bottom on a phone, at the top on a computer), each with a few pages as tabs:
+
+- **Home:** Overview (with the start checklist) and Alerts.
+- **Profile:** Sources, Fact base, Wins, Intake and Learned.
+- **Apply:** Postings, Tailor and Outreach.
+- **Interview:** Prep and Mock interview.
+- **Settings:** AI engine, sync, backup, theme, help and the getting-started guide.
+
+| Page | Job |
 | --- | --- |
-| Dashboard | Your search at a glance: applications, jobs that reached an interview, interview rounds and offers as tiles; a pipeline chart (applied, 1st, 2nd and later interviews, offer); status mix; applications per week; rounds by type; a Due next list (follow-ups and interviews in the coming week, overdue first); a weekly application goal; which sources (referral, LinkedIn, job board and so on) lead to interviews; and one table of every role with status, source, next step and its date, posting link and point of contact, editable in place and downloadable as a spreadsheet. Every number comes from what you recorded. |
+| Overview | Your search at a glance: applications, jobs that reached an interview, interview rounds and offers as tiles; a pipeline chart (applied, 1st, 2nd and later interviews, offer); status mix; applications per week; rounds by type; a Due next list (follow-ups and interviews in the coming week, overdue first); a weekly application goal; which sources (referral, LinkedIn, job board and so on) lead to interviews; and one table of every role with status, source, next step and its date, posting link and point of contact, editable in place and downloadable as a spreadsheet. Every number comes from what you recorded. |
 | Alerts | Reminders that keep the search moving and keep you learning: follow-ups after you apply (3 workdays unless you set a date), interviews coming up, roles saved but not applied to, quiet spells with no activity, your weekly application goal, certifications that expire, learning target dates and a weekly learning goal with a time log. Open, snooze or mark done; choose which kinds and how far ahead. At the hosted address, phone alerts arrive even while the app is closed ([docs/PHONE-ALERTS.md](docs/PHONE-ALERTS.md)); anywhere, a calendar file carries the dated ones. |
 | Sources | Upload PDF, DOCX or text (resume, LinkedIn, portfolio, project notes). Claude splits it into atomic facts. Long documents are read in parts. |
 | Wins | Your accomplishments told in full using STAR (situation, task, action, result): projects, awards, deliverables, recognition. Scored for strength, tracked per role, checked against a posting. |
 | Intake | Asks 7 questions aimed at gaps in the fact base, optionally targeted at one job. Answers become facts. |
 | Fact base | The only material the writer may use. Edit, switch off, move between roles, merge duplicate roles. |
-| Jobs | Paste a posting. Get a weighted keyword map, an evidence score against your facts, and a status tracker. |
+| Postings | Paste a posting. Get a weighted keyword map, an evidence score against your facts, and a status tracker. |
 | Tailor | Writes a version per job. Keyword match, checks, gaps, four templates, DOCX / PDF / TXT export, version history, compare, mark as sent. |
-| Interview prep | Story bank by theme, interview rounds, likely questions matched to your stories, timed practice with feedback, "tell me about yourself", research notes, debrief and thank-you drafts. |
+| Prep | Story bank by theme, interview rounds, likely questions matched to your stories, timed practice with feedback, "tell me about yourself", research notes, debrief and thank-you drafts. |
 | Mock interview | A live practice interview with the same key: pick a job, round and seniority, answer by typing, and the interviewer asks follow-ups the way a real one would. At the end you get scores for structure, specificity, relevance and concision, what worked and what to improve per answer, and which of your own wins to use instead. Saved with the job. |
-| Outreach and calls | Drafts cover letters, recruiter and hiring manager notes, referral asks, follow-ups and connection requests from your approved facts only; any number not in your facts or the posting is flagged and blocks copying until you check it. Call review: load a transcript file from Whisper or OpenWhisper (txt, vtt, srt, json) or paste notes, and get feedback on the call, what they asked, next steps, follow-up points and a follow-up email to personalise. Optional recording in the browser with a consent check, transcribed by a Whisper server you choose. Nothing is ever sent by the app. |
-| Memory | Learned lessons (from your hand edits and results), results table, and your own standing instructions. |
-| Setup | AI engine (your key or local model), sync across devices through your own Google Drive (locked with a sync passphrase), guided tour, an Auto, Light and Dark theme switch, password-locked backup to this computer or to Google Drive or OneDrive (through the folder their app syncs), restore, delete everything, and a problem report testers can copy and send (no resume content or keys in it). |
+| Outreach | Drafts cover letters, recruiter and hiring manager notes, referral asks, follow-ups and connection requests from your approved facts only; any number not in your facts or the posting is flagged and blocks copying until you check it. Call review: load a transcript file from Whisper or OpenWhisper (txt, vtt, srt, json) or paste notes, and get feedback on the call, what they asked, next steps, follow-up points and a follow-up email to personalise. Optional recording in the browser with a consent check, transcribed by a Whisper server you choose. Nothing is ever sent by the app. |
+| Learned | Learned lessons (from your hand edits and results), results table, and your own standing instructions. |
+| Settings | AI engine (your key or local model), sync across devices through your own Google Drive (locked with a sync passphrase), the getting-started guide (8 steps), an Auto, Light and Dark theme switch, password-locked backup to this computer or to Google Drive or OneDrive (through the folder their app syncs), restore, delete everything, and a problem report testers can copy and send (no resume content or keys in it). |
 
 ## Rules the writer cannot break
 
@@ -66,7 +74,7 @@ Before any export, each version lists every line that carries a metric beside th
 
 ## What runs without a tap
 
-Technical retries only: trying a failed step again, waiting out a rate limit, tidying punctuation slips in an answer, asking the AI to repair an unreadable answer, reading in smaller parts, and turning off streaming. Each runs at most once per failed step, changes no saved content, and is logged in Setup as automatic. Everything else still needs a direct tap: confirming numbers and unmatched facts, repairing saved data, sending fewer facts to the writer, accepting AI wording, and approving lessons.
+Technical retries only: trying a failed step again, waiting out a rate limit, tidying punctuation slips in an answer, asking the AI to repair an unreadable answer, reading in smaller parts, and turning off streaming. Each runs at most once per failed step, changes no saved content, and is logged in Settings as automatic. Everything else still needs a direct tap: confirming numbers and unmatched facts, repairing saved data, sending fewer facts to the writer, accepting AI wording, and approving lessons.
 
 ## Resume standard
 
@@ -86,7 +94,7 @@ When a step fails, the app does not just show an error. A repair panel appears w
 
 - **Known failures** are diagnosed without any AI call: unreachable server, rejected key, rate limit, an answer cut short, an answer that cannot be read as data, a request that is too large.
 - **Unknown failures** can be sent to your AI engine for analysis. It sees the failure record, your settings and the data check, and must choose from a fixed list of fixes. Anything outside that list is refused.
-- **Fixes** are a fixed, safe set: retry, wait and retry, read documents in smaller parts, let the AI repair one unreadable answer, turn off streaming, send only the most relevant facts, repair saved data, open Setup, or draft a problem report. Each approved fix is logged in Setup and can be reset.
+- **Fixes** are a fixed, safe set: retry, wait and retry, read documents in smaller parts, let the AI repair one unreadable answer, turn off streaming, send only the most relevant facts, repair saved data, open Setup, or draft a problem report. Each approved fix is logged in Settings and can be reset.
 - **Saved data** has its own health check. It finds damage such as unreadable items, facts pointing at deleted roles, or versions for deleted jobs. A repair takes a restore point first and can be undone.
 - **A screen that cannot draw** shows a recovery card with the health check and a backup button instead of a blank page.
 
@@ -110,12 +118,12 @@ Two signals are captured as you work, at no cost:
 Serve the repository root as a static site. Any of these works:
 
 - On your own computer: double-click `start-windows.bat` or `start-mac.command`. Both run `serve.py` (Python 3), which serves the folder at `http://localhost:8000` and opens it. [START-HERE.md](START-HERE.md) is the step-by-step guide for testers, including getting an Anthropic API key.
-- The hosted copy at `https://jobs.tazabbas.com`, behind a Cloudflare Access sign-in: a Cloudflare Worker that serves only the app's files, deployed with `deploy/cloudflare/Deploy Resume Engine.bat` (or `node deploy/cloudflare/deploy.mjs`). Steps, testers and updates: [docs/HOSTING.md](docs/HOSTING.md).
+- The hosted copy at `https://jobs.tazabbas.com`, behind a Cloudflare Access sign-in: a Cloudflare Worker that serves only the app's files, deployed with `deploy/cloudflare/Deploy Jobs.bat` (or `node deploy/cloudflare/deploy.mjs`). Steps, testers and updates: [docs/HOSTING.md](docs/HOSTING.md).
 - Any static server, such as `npx serve .`
 
 Data is stored per address, so always open the app at the same address. Opening `index.html` straight from the file system blocks PDF upload and stores data apart from the served copy; the app warns when that happens.
 
-Open the **Setup** tab and choose an AI engine:
+Open the **Settings** tab and choose an AI engine:
 
 | Field | What to enter |
 | --- | --- |
@@ -140,11 +148,11 @@ Local models:
 - Small models often return malformed answers. The fact and number checks still run, but writing quality depends on the model you bring.
 - Some browsers (Safari) block calls from an https page to a local address. Serve the app locally in that case.
 
-Data is kept in the browser (IndexedDB). To use it on more than one device, turn on **Sync across devices** in Setup (below), or move a backup by hand.
+Data is kept in the browser (IndexedDB). To use it on more than one device, turn on **Sync across devices** in Settings (below), or move a backup by hand.
 
 ### Sync across devices
 
-Setup > **Sync across devices** keeps your fact base, jobs and resumes the same on your phone and your computer through your own Google Drive.
+Settings > **Sync across devices** keeps your fact base, jobs and resumes the same on your phone and your computer through your own Google Drive.
 
 - One file in the hidden app-data folder of your Drive, locked with a sync passphrase you choose (AES-256-GCM). Google cannot read it, and the app can see nothing else in your Drive.
 - Changes from every device are merged item by item: each role, fact, lesson, source, job, resume version and profile field. Deletes reach the other devices.
@@ -217,7 +225,7 @@ npm install
 npm test
 ```
 
-The scripts drive the real page in jsdom against simulated providers. They cover intake and extraction, storage modes and migration, versions, templates and exports, the learning loop, problem reports, bring-your-own-key and local-model modes (`tests/byo.js`), the repair system (`tests/heal.js`), fact approval plus the resume standard (`tests/standards.js`), the wins builder (`tests/wins.js`), interview prep (`tests/prep.js`), the dashboard counts, charts and table edits (`tests/dashboard.js`), the guided tour, the theme switch, due list, source chart, spreadsheet export, outreach drafts, call reviews and mock interviews (`tests/coach.js`), backup to Google Drive or OneDrive (`tests/cloudbackup.js`), the launch review fixes such as private problem reports, one tab at a time, local-only http and usage shown (`tests/launch.js`), fixes from the first Chrome run such as PDF upload and readable status text (`tests/runfixes.js`), the phone layout (`tests/phone.js`), alerts, phone alerts, the calendar file and the service worker (`tests/alerts.js`), sync across devices through a stand-in for Google Drive (`tests/sync-core.test.js` and `tests/sync-re.test.js`, plain node with no packages), the privacy and protection checks (`tests/security.js`), the first-run guide, backup reminder and storage request (`tests/firstrun.js`), and a round trip that reads the exported PDF back with the bundled PDF reader (`tests/pdf-roundtrip.mjs`). Nothing in them calls a real provider, so a live connection is only proven by the Setup tab's "Test connection" button.
+The scripts drive the real page in jsdom against simulated providers. They cover intake and extraction, storage modes and migration, versions, templates and exports, the learning loop, problem reports, bring-your-own-key and local-model modes (`tests/byo.js`), the repair system (`tests/heal.js`), fact approval plus the resume standard (`tests/standards.js`), the wins builder (`tests/wins.js`), interview prep (`tests/prep.js`), the dashboard counts, charts and table edits (`tests/dashboard.js`), the guided tour, the theme switch, due list, source chart, spreadsheet export, outreach drafts, call reviews and mock interviews (`tests/coach.js`), backup to Google Drive or OneDrive (`tests/cloudbackup.js`), the launch review fixes such as private problem reports, one tab at a time, local-only http and usage shown (`tests/launch.js`), fixes from the first Chrome run such as PDF upload and readable status text (`tests/runfixes.js`), the phone layout (`tests/phone.js`), alerts, phone alerts, the calendar file and the service worker (`tests/alerts.js`), sync across devices through a stand-in for Google Drive (`tests/sync-core.test.js` and `tests/sync-re.test.js`, plain node with no packages), the privacy and protection checks (`tests/security.js`), the first-run guide, backup reminder and storage request (`tests/firstrun.js`), and a round trip that reads the exported PDF back with the bundled PDF reader (`tests/pdf-roundtrip.mjs`). Nothing in them calls a real provider, so a live connection is only proven by the Settings's "Test connection" button.
 
 ## Bundled libraries
 

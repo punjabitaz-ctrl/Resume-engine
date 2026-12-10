@@ -1,6 +1,6 @@
-# Hosting Resume Engine at jobs.tazabbas.com (0.25.0)
+# Hosting Jobs at jobs.tazabbas.com (0.25.0)
 
-The hosted copy is how Resume Engine reaches your phone, syncs between phone and computer, sends phone alerts, and opens for testers without anything to install. It sits behind a Cloudflare Access sign-in, the same way as LifeOS at dashboard.tazabbas.com and Ppl at ppl.tazabbas.com.
+The hosted copy is how Jobs reaches your phone, syncs between phone and computer, sends phone alerts, and opens for testers without anything to install. It sits behind a Cloudflare Access sign-in, the same way as LifeOS at dashboard.tazabbas.com and Ppl at ppl.tazabbas.com.
 
 What the host does, and what it does not:
 - It only delivers the app's files. There is no server code and no database. Each person's data stays in their own browser at this address, and their AI requests go straight from their browser to the provider they chose, under their own key.
@@ -8,7 +8,7 @@ What the host does, and what it does not:
 - It serves `site/`, a lean folder that `node scripts/site.mjs` makes: the page, its scripts and styles, the libraries and fonts, the service worker, the manifest, the icons, `_headers`, `robots.txt` and the licence. Docs, tests, the local start files and package files never go in. `site/` is not committed.
 - Every page answers with `X-Robots-Tag: noindex, nofollow, noarchive` and the security headers in `_headers`. `robots.txt` turns away GPTBot and every other crawler.
 
-**The address is one setting.** Resume Engine's address is `jobs.tazabbas.com`, and the deploy offers it when you press Enter. To use another one, type it when the deploy asks for the address, and use it in place of `jobs.tazabbas.com` in every step here, in the Google entries and in the push setup. Nothing in the app itself names the address.
+**The address is one setting.** Jobs' address is `jobs.tazabbas.com`, and the deploy offers it when you press Enter. To use another one, type it when the deploy asks for the address, and use it in place of `jobs.tazabbas.com` in every step here, in the Google entries and in the push setup. Nothing in the app itself names the address.
 
 Menu names in Cloudflare move from time to time, so look around if a label differs slightly. Everything below happens in your own Cloudflare account and is yours to do.
 
@@ -35,7 +35,7 @@ Menu names in Cloudflare move from time to time, so look around if a label diffe
    - Deploy command: `npx wrangler deploy --config deploy/cloudflare/wrangler.jsonc`
    - Root directory: leave empty. Production branch: `main`. Builds for other branches: **off**.
    - Save. The first build adds the custom domain `jobs.tazabbas.com` and its DNS record. If the build log says the domain could not be added, add it in the Worker's settings under Domains and routes as a custom domain, then retry the build.
-   - No PC at hand, or want the extra checks? **Deploy Resume Engine.bat** in `deploy\cloudflare` still works the same way (it checks nothing else answers at the address before, and that the sign-in shows after). On a Mac or Linux: `node deploy/cloudflare/deploy.mjs`. `--dry-run` shows every step without changing anything.
+   - No PC at hand, or want the extra checks? **Deploy Jobs.bat** in `deploy\cloudflare` still works the same way (it checks nothing else answers at the address before, and that the sign-in shows after). On a Mac or Linux: `node deploy/cloudflare/deploy.mjs`. `--dry-run` shows every step without changing anything.
 4. **Check it yourself.** Once the build shows as successful, open `https://jobs.tazabbas.com` in a private window. The Access sign-in must show, not the app. Sign in with the code Cloudflare emails you: the guided tour starts on an empty copy.
 
 ## After the first deploy
@@ -44,7 +44,7 @@ Menu names in Cloudflare move from time to time, so look around if a label diffe
    - Authorised JavaScript origins: `https://jobs.tazabbas.com`
    - Authorised redirect URIs: `https://jobs.tazabbas.com/` (with the slash at the end)
    - Keep the `http://localhost:8000` entries for the copy on your computer. Save. Google can take a few minutes to apply a new address. The rest of the sync setup is in [SYNC-SETUP.md](SYNC-SETUP.md).
-2. **Phone alerts.** Run the push service setup again (`Set up phone alerts.bat` in the LifeOS push setup). When it asks for Resume Engine's address, type `jobs.tazabbas.com`, then paste the AUD tag from step 2. Details in [PHONE-ALERTS.md](PHONE-ALERTS.md).
+2. **Phone alerts.** Run the push service setup again (`Set up phone alerts.bat` in the LifeOS push setup). When it asks for Jobs' address, type `jobs.tazabbas.com`, then paste the AUD tag from step 2. Details in [PHONE-ALERTS.md](PHONE-ALERTS.md).
 3. **Your phone.** Open `https://jobs.tazabbas.com` in Chrome and sign in with the emailed code. Then the Chrome menu, **Install app** (or Add to Home screen). On an iPhone: Safari, Share, **Add to Home Screen**.
 4. **Move your data, if you already use the local copy.** Browser storage belongs to one address, so the hosted copy starts empty. Either set up Drive sync on both, or back up on the local copy (Setup, Back up) and restore on the hosted one.
 

@@ -1,6 +1,6 @@
 {
-  "name": "Resume Engine",
-  "short_name": "Resume Engine",
+  "name": "Jobs",
+  "short_name": "Jobs",
   "description": "Tailored resumes, interview prep and job-search alerts. Your data stays in this browser.",
   "start_url": "./#dash",
   "scope": "./",

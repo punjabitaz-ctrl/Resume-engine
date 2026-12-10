@@ -1,5 +1,5 @@
 'use strict';
-// Resume Engine's side of Drive sync (js/03b-sync.js): its data as sync items and back, the checks on what comes in from Drive,
+// Jobs' side of Drive sync (js/03b-sync.js): its data as sync items and back, the checks on what comes in from Drive,
 // and two devices kept in step through a stand-in for Google Drive. Plain node, no packages.
 const test = require('node:test');
 const assert = require('node:assert');
@@ -152,7 +152,7 @@ test('what comes from Drive is cleaned like a loaded backup', () => {
 
 // ---------- two devices through the stand-in Drive ----------
 function device(drive, st) {
-  const core = SyncCore.create({ app: 'resume-engine', fileName: 'resume-engine-sync.json', label: 'Resume Engine', autoConsume: false });
+  const core = SyncCore.create({ app: 'resume-engine', fileName: 'resume-engine-sync.json', label: 'Jobs', autoConsume: false });
   core.useFetch(drive.fetch);
   core.setToken(TOKEN, 3600);
   const d = { S: st, core, ledger: null, held: 0, last: null };

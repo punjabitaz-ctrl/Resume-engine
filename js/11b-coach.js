@@ -142,7 +142,7 @@ ${fence(txt.slice(0,60000))}`,'complex');
 function callToRound(){const c=S.ui.call,job=c&&jobById(c.jobId),r=job&&prepOf(job).rounds.find(x=>x.id===c.rec.roundId);if(!r)return;r.debrief=r.debrief||{};let n=0;
  const put=(k,v)=>{if(v&&!String(r.debrief[k]||'').trim()){r.debrief[k]=v;n++}};put('asked',c.rec.theyAsked.join('\n'));put('well',c.rec.well.join('\n'));put('owed',c.rec.points.join('\n'));
  Store.item('jobs',job);render();toast(n?'Added to the round’s debrief. Fields you had filled in were left as they were.':'The round’s debrief was already filled in, so nothing was changed.')}
-function callNext(){const c=S.ui.call,job=c&&jobById(c.jobId);if(!job||!c.rec.nextSteps.length)return;job.next=c.rec.nextSteps[0].slice(0,300);Store.item('jobs',job);render();toast('Next step set on the Dashboard. Add a follow-up date there.')}
+function callNext(){const c=S.ui.call,job=c&&jobById(c.jobId);if(!job||!c.rec.nextSteps.length)return;job.next=c.rec.nextSteps[0].slice(0,300);Store.item('jobs',job);render();toast('Next step set on Home. Add a follow-up date there.')}
 async function copyFollow(){const c=S.ui.call;if(!c)return;const s=($('#cfSubj')||{}).value??c.rec.subject,b=($('#cfBody')||{}).value??c.rec.body,bad=strayNums(s+'\n'+b,c.extra+'\n'+((jobById(c.jobId)||{}).jdText||''));
  if(bad.length&&!S.ui.draftNumsOk){toast('Check the highlighted numbers first, then tick that they are right.','bad');return}
  try{await navigator.clipboard.writeText((s?s+'\n\n':'')+b);toast('Copied. Personalize it and send it yourself.')}catch(e){toast('Copy was blocked. Select the text and copy it by hand.','bad')}}

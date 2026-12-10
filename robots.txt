@@ -1,4 +1,4 @@
-# Resume Engine's hosted copy is private and sits behind a sign-in. Nothing here is for search engines, and nothing here may be used to train AI.
+# Jobs' hosted copy is private and sits behind a sign-in. Nothing here is for search engines, and nothing here may be used to train AI.
 User-agent: GPTBot
 Disallow: /
 

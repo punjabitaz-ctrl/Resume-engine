@@ -247,7 +247,7 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
  .brand h1::before{width:24px;height:24px}
  .brand span::before{display:none}
  .counts{display:none}
- .tools{width:100%;justify-content:space-between}
+ .tools{margin-left:auto}
  nav.tabs .wrap{gap:18px;padding-right:30px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
  h2{font-size:20px}
  main{padding:14px 0 110px}
@@ -290,7 +290,7 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
  input[type=checkbox],input[type=radio]{width:22px!important;height:22px!important}
 }
 /* alerts (0.23.0) */
-.tabs a .tabn{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:99px;background:var(--bad-soft);color:var(--bad);font:700 11px/18px var(--sans);text-align:center;letter-spacing:0}
+.tabs a .tabn,.nav a .tabn{display:inline-block;margin-left:6px;min-width:18px;padding:0 5px;border-radius:99px;background:var(--bad-soft);color:var(--bad);font:700 11px/18px var(--sans);text-align:center;letter-spacing:0}
 .due.al div{align-items:center}
 .due.al .al-acts{margin-left:auto;gap:6px}
 .due.al .al-acts button{padding:4px 10px;font-size:12.5px}
@@ -298,3 +298,43 @@ table.al-set{width:100%;border-collapse:collapse}
 table.al-set th,table.al-set td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:middle}
 table.al-set td label{display:inline-flex;flex-direction:row;align-items:center;gap:6px;margin-right:10px}
 @media (max-width:640px){.due.al .al-acts{margin-left:0;width:100%}table.al-set td{display:block;border-top:0;padding:4px 0}table.al-set tr{display:block;border-top:1px solid var(--line);padding:6px 0}table.al-set thead{display:none}}
+
+/* Navigation (0.26.0, Material 3 pattern). Five sections are the top-level destinations: inline in the top bar on wider screens, a
+   bottom navigation bar on phones. The pages of the open section are tabs under the bar (nav.tabs). The selected section carries an
+   indicator pill behind its icon, not colour alone, and every destination keeps its text label. */
+.nav{display:flex;gap:4px;align-items:center;order:2}
+.nav a{position:relative;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;color:rgba(243,239,230,.82);text-decoration:none;font-weight:500;font-size:14px;letter-spacing:.02em;transition:background .2s,color .2s}
+.nav a svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a:hover{background:rgba(255,255,255,.08);color:#faf7f0}
+.nav a[aria-current="page"]{background:var(--act);color:var(--act-fg);font-weight:600}
+.nav a .tabn{margin-left:2px}
+.top .tools{order:3}
+nav.tabs[hidden]{display:none}
+@media (min-width:641px) and (max-width:980px){.nav a span{display:none}.nav a{padding:9px 11px}.nav a[aria-current="page"] span{display:inline}}
+@media (max-width:640px){
+ .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:var(--head);border-top:1px solid rgba(243,239,230,.12);box-shadow:0 -6px 18px -12px rgba(0,0,0,.5)}
+ .nav a{flex:1 1 0;flex-direction:column;gap:3px;padding:4px 0 2px;border-radius:0;background:none!important;font-size:11.5px;letter-spacing:.01em;min-width:0;color:rgba(243,239,230,.78)}
+ .nav a svg{width:56px;height:30px;padding:4px 18px;border-radius:99px;box-sizing:border-box;transition:background .2s}
+ .nav a[aria-current="page"]{color:#faf7f0}
+ .nav a[aria-current="page"] svg{background:var(--act);color:var(--act-fg)}
+ .nav a .tabn{position:absolute;top:0;left:calc(50% + 8px);margin:0}
+ .busy{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+ #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ main{padding-bottom:140px}
+}
+/* Settings: grouped cards, one row per setting with its label on the left and its control on the right. */
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.card>h2+.setrow{border-top:0;padding-top:0}
+.setrow>span{display:flex;flex-direction:column;gap:2px;font-weight:500}
+.setrow>span .small{font-weight:400}
+.settings details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-weight:500;color:var(--ink)}
+.settings details>summary::-webkit-details-marker{display:none}
+.settings details>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+.settings details[open]>summary::after{transform:rotate(-135deg)}
+.settings details>*:not(summary){margin-bottom:10px}
+.settings .themesw{background:var(--surface-2);border-color:var(--line)}
+.settings .themesw button{color:var(--ink)}
+.settings .themesw button:hover:not(:disabled){background:var(--accent-soft);color:var(--ink)}
+.danger-zone{border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+.danger-zone button.danger{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+@media (prefers-reduced-motion:reduce){.nav a,.nav a svg,.settings details>summary::after{transition:none}}

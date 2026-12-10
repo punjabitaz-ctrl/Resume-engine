@@ -24,7 +24,7 @@ const J=o=>({ok:true,status:200,type:'basic',headers:{get:()=>'application/json'
  const click=(sel,doc=d)=>{const el=doc.querySelector(sel);if(!el)throw new Error('no '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}))};
  const change=(sel,v)=>{const el=d.querySelector(sel);if(!el)throw new Error('no '+sel);if(el.type==='checkbox')el.checked=v;else el.value=v;el.dispatchEvent(new w.Event('change',{bubbles:true}))};
  const view=()=>d.querySelector('#view').innerHTML,go=async h=>{w.location.hash=h;await wait(20);R.render()};
- ok(d.querySelectorAll('#tabs a').length===13&&[...d.querySelectorAll('#tabs a')][1].getAttribute('href')==='#alerts'&&[...d.querySelectorAll('#tabs a')][1].textContent.includes('Alerts'),'Alerts has its own tab, next to the Dashboard');
+ ok(d.querySelectorAll('#tabs a').length===2&&[...d.querySelectorAll('#tabs a')][1].getAttribute('href')==='#alerts'&&[...d.querySelectorAll('#tabs a')][1].textContent.includes('Alerts')&&d.querySelector('#nav a[aria-current]').textContent.includes('Home'),'Alerts has its own tab under Home, next to the Overview');
  ok(!!d.querySelector('#alertsSetup')&&view().includes('These alerts suit me'),'a fresh copy shows the alert setup step');
  ok(d.querySelector('#pushNo')&&d.querySelector('#pushNo').textContent.includes('hosted web address')&&!d.querySelector('[data-act=alPushOn]'),'on a copy started on this computer, phone alerts are not offered and the page says where they work');
  ok(!calls.some(c=>c.u.includes('/push/')),'a local copy never calls the phone alert server');
@@ -88,11 +88,11 @@ const J=o=>({ok:true,status:200,type:'basic',headers:{get:()=>'application/json'
  const box=R.alOutbox(),now=Date.now();
  ok(box.length>0&&box.length<=21&&box.every(e=>e.at>now&&e.at<=now+8*864e5)&&new Set(box.map(e=>e.at)).size===box.length,'phone alerts: at most 21, all within the next 8 days, one per time');
  const ivAt=at(T(1),14)-2*36e5;ok(box.some(e=>e.at===ivAt&&/interview/i.test(e.title)),'an interview with a time gets its own alert two hours before');
- const day=box.find(e=>e.id.startsWith('d'));ok(day&&new Date(day.at).getHours()===9&&day.title.startsWith('Resume Engine'),'the daily alert comes at 9 by default');
+ const day=box.find(e=>e.id.startsWith('d'));ok(day&&new Date(day.at).getHours()===9&&day.title.startsWith('Jobs'),'the daily alert comes at 9 by default');
  const txt=box.map(e=>e.title+' '+e.body).join(' ');ok(!/Acme|Beta|Delta|Gamma|Sam/.test(txt),'by default an alert names the kind of reminder, never a company or person');
  click('[data-act=alSetupDone]');await wait(20);change('[data-chg=alShow]','names');await wait(20);
  ok(R.alOutbox().some(e=>/Sales Engineer at Delta/.test(e.body)),'with names chosen, the alert names the role');
- change('[data-chg=alShow]','generic');await wait(20);ok(R.alOutbox().every(e=>e.title==='Resume Engine'&&!/Delta|Acme|interview/i.test(e.body)),'with a general line chosen, the alert says only that something needs you');
+ change('[data-chg=alShow]','generic');await wait(20);ok(R.alOutbox().every(e=>e.title==='Jobs'&&!/Delta|Acme|interview/i.test(e.body)),'with a general line chosen, the alert says only that something needs you');
  change('[data-chg=alHour]','7');await wait(20);ok(R.alOutbox().filter(e=>e.id.startsWith('d')).every(e=>new Date(e.at).getHours()===7),'the daily alert hour can be changed');
  ok(!/[–—]/.test(view()+JSON.stringify(R.alOutbox())+R.alLine(R.alList(),'kind').body),'no em or en dash anywhere in alert text');
  // calendar file
@@ -101,10 +101,10 @@ const J=o=>({ok:true,status:200,type:'basic',headers:{get:()=>'application/json'
  // first-run guide and tour
  ok(R.guideSteps()[6][1]==='Set up your alerts'&&R.guideSteps()[6][0]===true&&!d.querySelector('#alertsSetup'),'These alerts suit me ticks the alerts step in the start guide and closes the setup card');
  click('[data-act=alSetupAgain]');await wait(20);ok(R.guideSteps()[6][0]===false&&!!d.querySelector('#alertsSetup')&&R.alCfg().kinds.cert.lead===30,'Run alert setup again brings the setup step back and keeps the settings');
- await go('sources');ok(view().includes('href="#alerts"')&&view().includes('of 8 done'),'the start guide links to the alerts step');
+ await go('dash');ok(view().includes('href="#alerts"')&&view().includes('of 8 done'),'the start checklist links to the alerts step');
  ok(R.TOUR.some(s=>s.tab==='alerts'&&s.sel==='#alertsList'),'the guided tour has an alerts step');
- R.Tour.start();for(let i=0;i<30&&!(d.querySelector('#tourTitle')||{}).textContent.includes('alerts');i++)d.querySelector('[data-tour=next]').click();
- ok(d.querySelector('#tourTitle').textContent.includes('alerts')&&w.location.hash==='#alerts'&&!!d.querySelector('#alertsList'),'the tour opens the Alerts tab and points at the list');R.Tour.end();
+ R.Tour.start();for(let i=0;i<30&&!((d.querySelector('#tourTitle')||{}).textContent||'').includes('Stay on track');i++)d.querySelector('[data-tour=next]').click();
+ ok(d.querySelector('#tourTitle').textContent.includes('Stay on track')&&w.location.hash==='#alerts'&&!!d.querySelector('#alertsList'),'the tour opens the Alerts tab and points at the list');R.Tour.end();
  // untrusted data
  S.profile.alerts={on:true,hour:'99',show:'<b>',kinds:{follow:{n:-4,lead:'x'},quiet:'bad'},rec:{'__proto__':{ack:today},'evil key':{ack:today},'follow:jB':{snooze:'<img>',ack:'2026-99-99'}},setAt:'x'};
  S.profile.learn=[{id:'bad id"><img',title:'x'},{id:'l1',title:'<img src=x onerror=alert(1)>',kind:'<script>',target:T(2)},'str',null];
@@ -137,10 +137,10 @@ const J=o=>({ok:true,status:200,type:'basic',headers:{get:()=>'application/json'
  ctx.self={location:{href:'https://resume.example/sw.js',origin:'https://resume.example'},addEventListener:(t,fn)=>{hs[t]=fn},skipWaiting(){},registration:{showNotification:async(t,o)=>{shown.push({t,o})}},clients:{claim:async()=>{},matchAll:async()=>[],openWindow:async u=>{opened.push(u)}}};
  vm.createContext(ctx);vm.runInContext(sw,ctx);
  ok(!hs.fetch&&hs.push&&hs.notificationclick,'the service worker handles pushes and taps only, and never touches a page request');
- await ctx.set('outbox',[{id:'d20261209',at:Date.now()-60000,title:'Resume Engine: 2 things need you',body:'A follow-up and an interview: 2 due today.'},{id:'d20261210',at:Date.now()+864e5,title:'later',body:'later'}]);
+ await ctx.set('outbox',[{id:'d20261209',at:Date.now()-60000,title:'Jobs: 2 things need you',body:'A follow-up and an interview: 2 due today.'},{id:'d20261210',at:Date.now()+864e5,title:'later',body:'later'}]);
  const push=async()=>{let p;hs.push({waitUntil:x=>{p=x}});await p};
- await push();ok(shown[0]&&shown[0].t==='Resume Engine: 2 things need you'&&shown[0].o.body.includes('2 due today')&&shown[0].o.tag==='resume-alerts','an empty push shows the line saved for the alert that is due');
- await push();ok(shown[1]&&shown[1].t==='Resume Engine'&&!/later/.test(shown[1].o.body),'a push with nothing due shows a general line, never a future one');
+ await push();ok(shown[0]&&shown[0].t==='Jobs: 2 things need you'&&shown[0].o.body.includes('2 due today')&&shown[0].o.tag==='resume-alerts','an empty push shows the line saved for the alert that is due');
+ await push();ok(shown[1]&&shown[1].t==='Jobs'&&!/later/.test(shown[1].o.body),'a push with nothing due shows a general line, never a future one');
  let pc;hs.notificationclick({notification:{close(){}},waitUntil:x=>{pc=x}});await pc;ok(opened[0]==='https://resume.example/#alerts','tapping an alert opens the app at its Alerts tab');
  // turning off and deleting everything
  clickP('[data-act=alPushOff]');await wait(100);ok(srv.del===1&&w.__unsub===1&&!(await R.Push.get('device'))&&!(await R.Push.get('outbox')),'turning off tells the server to forget the phone, drops the push address and the saved lines');

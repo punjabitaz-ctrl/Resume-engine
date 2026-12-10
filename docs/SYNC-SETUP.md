@@ -1,6 +1,6 @@
 # Sync across devices: one-time Google setup (v0.24.0)
 
-Resume Engine can keep your fact base, jobs and resumes the same on every device you use, through your own Google Drive. You do the Google part once. After that, each device needs only the client ID and your sync passphrase.
+Jobs can keep your fact base, jobs and resumes the same on every device you use, through your own Google Drive. You do the Google part once. After that, each device needs only the client ID and your sync passphrase.
 
 ## What it does
 
@@ -45,16 +45,16 @@ Save, then copy the client ID (it ends in `.apps.googleusercontent.com`). Google
 
 ## On each device
 
-1. **First device** (the one with your data): **Setup** > **Sync across devices**. Paste the client ID, choose a sync passphrase of 10 characters or more, type it twice, and press **Sync now**. Google asks you to sign in and allow access to the app's own data. Google warns that the app is unverified because it is your own test project; that is expected. You come back to the app and it uploads the locked copy.
-2. **Another device**: open Resume Engine there, **Setup** > **Sync across devices**, the same client ID and the same passphrase, **Sync now**. Everything from the first device arrives. If that device already had data, both sides are merged.
-3. The AI key is not synced, so connect the AI engine on each device (Setup > AI engine).
+1. **First device** (the one with your data): **Settings** > **Sync across devices**. Paste the client ID, choose a sync passphrase of 10 characters or more, type it twice, and press **Sync now**. Google asks you to sign in and allow access to the app's own data. Google warns that the app is unverified because it is your own test project; that is expected. You come back to the app and it uploads the locked copy.
+2. **Another device**: open Jobs there, **Settings** > **Sync across devices**, the same client ID and the same passphrase, **Sync now**. Everything from the first device arrives. If that device already had data, both sides are merged.
+3. The AI key is not synced, so connect the AI engine on each device (Settings > AI engine).
 
 ## Day to day
 
 - While the app is open it syncs by itself: about 15 seconds after you change something, every 10 minutes, and when you switch away from it.
 - The **Sync** button at the top runs a sync straight away (and reloads the saved data). With sync off it only reloads.
 - The Google sign-in lasts about an hour and is kept in memory only. With **Sync when the app opens** on, the app signs you back in to Google by itself once per session, after the first successful sync. If Google wants a tap, the status line says "Tap Sync now".
-- Setup > Sync across devices shows when it last synced.
+- Settings > Sync across devices shows when it last synced.
 
 ## Limits, stated plainly
 
@@ -64,7 +64,7 @@ Save, then copy the client ID (it ends in `.apps.googleusercontent.com`). Google
 - Two devices that change the same item before either syncs settle on one version; the other change to that item is lost. Different items are never lost. A job is one item, notes and prep included.
 - Deletes are remembered for 400 days. A device that has been off for longer than that may bring an old deleted item back.
 - If many items vanish from a device at once (10 or more, and at least half of what was synced) without being deleted one by one, the app treats it as a mistake: nothing is deleted on the other devices, the items come back from Drive, and the app says so. The same happens when restoring a backup removes most of what was synced. To start fresh from a backup, **Turn off here**, **Delete the Drive copy**, restore, then set sync up again.
-- **Turn off here** stops sync on that device only. **Delete everything** in Setup clears the device and turns sync off there, but does not touch the Drive copy. **Delete the Drive copy** removes it from Drive; the devices keep their data, and the next sync from any device makes a new copy.
+- **Turn off here** stops sync on that device only. **Delete everything** in Settings clears the device and turns sync off there, but does not touch the Drive copy. **Delete the Drive copy** removes it from Drive; the devices keep their data, and the next sync from any device makes a new copy.
 - Not yet tried with a real Google account or on a phone: the tests use a stand-in for Google Drive.
 
 ## Cloudflare Access in front of the app

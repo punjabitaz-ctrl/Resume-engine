@@ -9,7 +9,7 @@ const canned={
 };
 (async()=>{
  const saved=[];
- const dom=new JSDOM(html,{runScripts:'dangerously',resources:'usable',url:'file://'+path.join(__dirname,'../index.html'),pretendToBeVisual:true,beforeParse(w){w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;
+ const dom=new JSDOM(html,{runScripts:'dangerously',resources:'usable',url:'file://'+path.join(__dirname,'../index.html')+'#sources',pretendToBeVisual:true,beforeParse(w){w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;
    w.scrollTo=()=>{};
    const sample=async()=>({text:'x'});
    sample.json=async(prompt,opts)=>{opts.onText&&opts.onText({text:'{}',delta:'{}'});

@@ -10,7 +10,7 @@ const EXTRACT={profile:{name:'Sample Person',email:'s@example.com',phone:'555-01
  {kind:'achievement',text:'Signed 15 new distribution partners in 6 months',company:'Acme XR',title:'Channel Manager'},
  {kind:'achievement',text:'Recognized as a visionary leader who transformed global alliances strategy',company:'Acme XR',title:'Channel Manager'}]};
 (async()=>{const prompts=[];
- const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://tester.example/',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.TextDecoder=TextDecoder;
+ const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://tester.example/#sources',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.TextDecoder=TextDecoder;
   w.fetch=async(u,o)=>{const p=JSON.parse(o.body).messages[0].content;prompts.push(p);const S=w.__re.S;
    const out=p.startsWith('You are building')?EXTRACT:{headline:'Channel leader',summary:'Dynamic, results-driven leader — I leveraged partnerships.',skills:[{group:'Core',items:['Salesforce']}],
     experience:[{roleId:S.roles[0].id,bullets:['Spearheaded distribution partner signings across the channel','Spearheaded partner enablement training for reseller teams','Spearheaded growth in the partner ecosystem overall','Managed search engine optimization for partner pages','Managed the weekly partner pipeline review meeting','Managed onboarding for every newly signed partner'].map(t=>({text:t,facts:[S.facts[0].id]}))}],education:[{text:'B.S. Business'}],gaps:[]};
