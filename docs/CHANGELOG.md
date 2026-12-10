@@ -2,6 +2,10 @@
 
 Earlier versions are described in their commit messages.
 
+## 0.27.1 (10 Dec 2026): work.tazabbas.com only
+
+- The move to work.tazabbas.com is finished, so the Worker no longer serves jobs.tazabbas.com.
+
 ## 0.27.0 (10 Dec 2026): Work, at work.tazabbas.com
 
 - The app is now called **Work** and lives at **work.tazabbas.com**: header, tab title, home-screen name, alerts, calendar file, guide, problem reports and docs. The deploy now offers work.tazabbas.com, and the double-click file is **Deploy Work.bat**.
