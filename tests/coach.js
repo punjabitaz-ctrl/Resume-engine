@@ -5,7 +5,7 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 const reply=o=>({ok:true,headers:{get:()=>'application/json'},json:async()=>({choices:[{message:{content:JSON.stringify(o)},finish_reason:'stop'}]})});
 (async()=>{
  const prompts=[];let turn=0;
- const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://tester.example/',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};
+ const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://tester.example/#sources',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};
   Object.defineProperty(w,'crypto',{value:require('crypto').webcrypto,configurable:true});w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;
   const f=require('fake-indexeddb');w.indexedDB=new f.IDBFactory();w.structuredClone=w.structuredClone||(o=>JSON.parse(JSON.stringify(o)));
   Object.defineProperty(w.navigator,'storage',{value:{persisted:async()=>true,persist:async()=>true},configurable:true});
@@ -23,14 +23,15 @@ const reply=o=>({ok:true,headers:{get:()=>'application/json'},json:async()=>({ch
  const set=(sel,v,ev='input')=>{const el=d.querySelector(sel);el.value=v;el.dispatchEvent(new w.Event(ev,{bubbles:true}))};
  const change=(sel,v)=>set(sel,v,'change');
  // 1. tour starts by itself on a fresh copy
- ok(!!d.querySelector('#tour .tour-card')&&d.querySelector('#tour').textContent.includes('Welcome to Resume Engine'),'a new user is greeted by the guided tour');
- click('[data-tour=next]');await wait(30);ok(w.location.hash==='#data'&&d.querySelector('#tour').textContent.includes('Choose your AI provider')&&!d.querySelector('#tour .tour-ring').hidden,'the tour opens Setup and rings the provider field');
- click('[data-tour=next]');await wait(30);const kt=d.querySelector('#tour').textContent;ok(kt.includes('Paste your API key here')&&kt.includes('platform.claude.com')&&kt.includes('Buy credits')&&kt.includes('Create key'),'the key step says where to get a key, how to add credit and where to paste it');
- click('[data-tour=back]');await wait(30);ok(d.querySelector('#tour').textContent.includes('Choose your AI provider'),'Back returns to the previous step');
+ ok(!!d.querySelector('#tour .tour-card')&&d.querySelector('#tour').textContent.includes('Welcome to Jobs'),'a new user is greeted by the guided tour');
+ ok(R.Tour.size()<=8&&R.TOUR.length<=8,'the getting-started guide has 8 steps or fewer ('+R.TOUR.length+')');
+ click('[data-tour=next]');await wait(30);ok(w.location.hash==='#data'&&d.querySelector('#tour').textContent.includes('Connect your AI engine')&&!d.querySelector('#tour .tour-ring').hidden,'the guide opens Settings and rings the AI engine card');
+ const kt=d.querySelector('#tour').textContent;ok(kt.includes('platform.claude.com')&&kt.includes('Billing')&&kt.includes('API keys')&&kt.includes('Test connection'),'the AI step says where to get a key, how to add credit and how to test it');
+ click('[data-tour=next]');await wait(30);click('[data-tour=back]');await wait(30);ok(d.querySelector('#tour').textContent.includes('Connect your AI engine'),'Back returns to the previous step');
  for(let i=0;i<30&&d.querySelector('#tour');i++){click('[data-tour=next]');await wait(10)}
  ok(!d.querySelector('#tour')&&R.Prefs.get().tourDone>0,'finishing the tour closes it and remembers it was seen');
  R.render();ok(!d.querySelector('#tour'),'the tour does not start again by itself');
- click('#tourBtn');await wait(20);ok(!!d.querySelector('#tour'),'Guided tour in the header brings it back');d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape'}));ok(!d.querySelector('#tour'),'Escape closes the tour');
+ await go('data');click('#tourBtn');await wait(20);ok(!!d.querySelector('#tour'),'Show the guide, in Settings under Help, brings it back');d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape'}));ok(!d.querySelector('#tour'),'Escape closes the tour');
  ok(R.TOUR.every(s=>!/https?:\/\//.test(s.body)),'the tour links nowhere outside the app');
  ok(R.TOUR.every(s=>!/[\u2013\u2014]/.test(s.title+s.body)),'the tour has no long dashes');
  // 2. theme switch: Auto, Light, Dark

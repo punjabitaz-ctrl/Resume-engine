@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Resume Engine: puts the hosted copy live on your Cloudflare account in one command, run on your own computer.
+// Jobs: puts the hosted copy live on your Cloudflare account in one command, run on your own computer.
 //
-//   node deploy/cloudflare/deploy.mjs              (or double-click "Deploy Resume Engine.bat" on Windows)
+//   node deploy/cloudflare/deploy.mjs              (or double-click "Deploy Jobs.bat" on Windows)
 //   node deploy/cloudflare/deploy.mjs --dry-run    (shows every step, changes nothing)
 //   node deploy/cloudflare/deploy.mjs --check-only (only checks that the address asks for the Access sign-in)
 //
@@ -45,7 +45,7 @@ export function judgeBefore(status, location) {
   if (status === 0) return { go: true, text: 'Nothing answers at this address yet. The deploy will set it up.' };
   if ((status >= 301 && status <= 308) && isAccess(location)) return { go: true, text: 'The address already asks for the Access sign-in. Good.' };
   if (status === 401 || status === 403) return { go: true, text: 'The address already refuses visitors who have not signed in. Good.' };
-  return { go: false, text: 'Something already answers at this address without a sign-in (' + status + (location ? ', to ' + location : '') + '). If it is an earlier Resume Engine deploy, fix its Access application first (docs/HOSTING.md, step 2), then run this again. If it is something else, choose another address.' };
+  return { go: false, text: 'Something already answers at this address without a sign-in (' + status + (location ? ', to ' + location : '') + '). If it is an earlier Jobs deploy, fix its Access application first (docs/HOSTING.md, step 2), then run this again. If it is something else, choose another address.' };
 }
 
 // The same check after the deploy.
@@ -95,7 +95,7 @@ export async function main(argv, deps = {}) {
   const major = Number(process.versions.node.split('.')[0]);
   if (major < 18) { say('This needs Node 18 or later. You have ' + process.versions.node + '. Install the current Node LTS from nodejs.org and run it again.'); return 1; }
   try {
-    say('Resume Engine: deploying the hosted copy to your Cloudflare account.' + (dry ? ' DRY RUN: nothing changes on Cloudflare.' : ''));
+    say('Jobs: deploying the hosted copy to your Cloudflare account.' + (dry ? ' DRY RUN: nothing changes on Cloudflare.' : ''));
     say('');
     let host = '';
     for (let i = 0; i < 3 && !host; i++) {
@@ -160,7 +160,7 @@ export async function main(argv, deps = {}) {
 
     const v = await after();
     if (v.open) {
-      say('\nResume Engine is live but NOT behind the sign-in. Check that the Access application\'s domain is exactly ' + host + ' with no path.');
+      say('\nJobs is live but NOT behind the sign-in. Check that the Access application\'s domain is exactly ' + host + ' with no path.');
       const down = await io.ask('Take it offline now until Access is fixed? (Y/n): ');
       if (yes(down, true)) {
         say('  Cloudflare asks you to confirm.');
@@ -171,10 +171,10 @@ export async function main(argv, deps = {}) {
     }
     if (!v.ok) { say('\nCould not confirm the sign-in yet. Open https://' + host + ' in a private window: you must see the Access sign-in, not the app.\nTo check again later: node deploy/cloudflare/deploy.mjs --check-only'); return 1; }
 
-    say('\nDone. Resume Engine is live at https://' + host + ' behind your Access sign-in.');
+    say('\nDone. Jobs is live at https://' + host + ' behind your Access sign-in.');
     say('Next (docs/HOSTING.md, "After the first deploy"):');
     say('  1. Google Drive sync: add https://' + host + ' to the OAuth client\'s JavaScript origins and https://' + host + '/ to its redirect URIs.');
-    say('  2. Phone alerts: run the push service setup again and give ' + host + ' as Resume Engine\'s address, with this Access application\'s AUD tag.');
+    say('  2. Phone alerts: run the push service setup again and give ' + host + ' as Jobs\'s address, with this Access application\'s AUD tag.');
     say('  3. On your phone: open https://' + host + ' in Chrome, sign in with the code Cloudflare emails you, then Chrome menu, Install app.');
     say('Run this again after any update to redeploy. Your data and your testers\' data stay in each browser; a redeploy never touches it.');
     return 0;

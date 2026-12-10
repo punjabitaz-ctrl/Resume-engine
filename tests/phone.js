@@ -7,7 +7,7 @@ const block=(q)=>{const i=css.indexOf(q);if(i<0)return '';let d=0,j=css.indexOf(
 (async()=>{
  ok(/<meta name="viewport" content="width=device-width, initial-scale=1">/.test(index),'the page tells phones to use their own width');
  const ph=block('@media (max-width:640px){\n .wrap'),coarse=block('@media (pointer:coarse){\n button');
- ok(ph.length>0&&/\.counts\{display:none\}/.test(ph)&&/\.tools\{width:100%/.test(ph),'on a phone the counts row is hidden and the header buttons get their own line');
+ ok(ph.length>0&&/\.tools\{margin-left:auto\}/.test(ph)&&/@media \(max-width:640px\)\{\n \.nav\{position:fixed;left:0;right:0;bottom:0/.test(css)&&/env\(safe-area-inset-bottom/.test(block('@media (max-width:640px){\n .nav')),'on a phone the sections become a bottom bar that clears the home bar, and the top bar keeps one line');
  ok(/\.card\{padding:16px 14px/.test(ph)&&/\.kpis\{grid-template-columns:repeat\(2/.test(ph),'cards are tighter and the dashboard numbers sit two to a row');
  ok(/table\.jt,table\.jt tbody,table\.jt tr,table\.jt td\{display:block/.test(ph)&&/content:attr\(data-label\)/.test(ph)&&/table\.jt\{min-width:0\}/.test(ph),'the job table turns into one labelled card per job instead of a 980px wide table');
  ok(/font-size:16px/.test(block('@media (max-width:640px),(pointer:coarse)')),'text fields are 16px on phones, so typing does not zoom the page');
@@ -35,6 +35,8 @@ const block=(q)=>{const i=css.indexOf(q);if(i<0)return '';let d=0,j=css.indexOf(
  const cur=strip.querySelector('[aria-current]');ok(cur&&cur.textContent.includes('Outreach')&&strip.scrollLeft===Math.max(0,cur.offsetLeft-(360-80)/2),'opening a tab far along the strip scrolls it into the middle of the screen');
  w.location.hash='#dash';await wait(30);R.render();place();w.centerTab();ok(strip.scrollLeft===0,'the first tab scrolls the strip back to the start');
  // tour card docks across the full width of a phone, away from the control it explains
+ const nav=[...d.querySelectorAll('#nav a')];ok(nav.length===5&&nav.every(a=>a.querySelector('svg')&&a.querySelector('span').textContent.trim())&&nav.filter(a=>a.getAttribute('aria-current')).length===1,'five sections, each with an icon and a text label, one marked as open');
+ w.location.hash='#data';await wait(30);R.render();ok(d.querySelector('#subnav').hidden,'Settings has one page, so no tab row shows under the bar');
  d.querySelector('#tourBtn').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));await wait(30);
  d.querySelector('[data-tour=next]').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));await wait(30);
  const card=d.querySelector('#tour .tour-card');ok(card&&card.style.left==='12px'&&parseInt(card.style.top)>300,'on a phone the tour card spans the screen and sits below a control near the top');
@@ -43,4 +45,5 @@ const block=(q)=>{const i=css.indexOf(q);if(i<0)return '';let d=0,j=css.indexOf(
  w.innerWidth=1280;R.Tour.place();ok(card.style.left!=='12px'||parseInt(card.style.top)!==12,'on a wide screen the card still sits beside the control');
  d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape'}));
  ok(!/[–—]/.test(css.slice(css.indexOf('/* Phone layout'))),'no long dashes in the new styles');
+ w.close();
 })();

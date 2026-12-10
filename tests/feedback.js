@@ -1,7 +1,7 @@
 const {JSDOM}=require('jsdom');const fs=require('fs');const path=require('path');
 const html=require('./load')();const wait=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const saved=[];let clip='';
- const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};
+ const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://example.test/#sources',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};
   const sample=async()=>({text:'x'});sample.json=async()=>{throw{code:'rate_limited',message:'slow down'}};
   w.claude={use:async k=>k==='sample'?sample:k==='downloads'?{save:async o=>{saved.push(o);return{status:'saved'}}}:null};
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async t=>{clip=t}}})}});
@@ -14,6 +14,6 @@ const html=require('./load')();const wait=ms=>new Promise(r=>setTimeout(r,ms));
  w.location.hash='data';await wait(30);R.render();type('#fbText','Extraction stopped.');click('[data-act=copyReport]');await wait(50);click('[data-act=saveReport]');await wait(50);
  console.log('report has version',clip.includes('Version: '+R.APP_VERSION),'error',clip.includes('rate_limited'),'note',clip.includes('Extraction stopped.'),'no resume content',!clip.includes('SECRET'),'| file',saved[0]&&saved[0].filename);
  const link=d.querySelector('[data-issue]');link.addEventListener('click',e=>e.preventDefault());link.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true}));const href=decodeURIComponent(link.href);
- console.log('email link',href.startsWith('mailto:hello@tazabbas.com?subject=Resume Engine problem: Extraction stopped.'),'has report',href.includes('Version: '+R.APP_VERSION),'no resume content',!href.includes('SECRET'));
+ console.log('email link',href.startsWith('mailto:hello@tazabbas.com?subject=Jobs problem: Extraction stopped.'),'has report',href.includes('Version: '+R.APP_VERSION),'no resume content',!href.includes('SECRET'));
  if(!href.startsWith('mailto:hello@tazabbas.com?subject=')||!href.includes('Version: ')||href.includes('SECRET')||href.length>2600)process.exit(1);
  if(!clip.includes('rate_limited')||clip.includes('SECRET'))process.exit(1);w.close()})().catch(e=>{console.error('FAIL',e);process.exit(1)});

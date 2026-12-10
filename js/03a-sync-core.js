@@ -1,6 +1,6 @@
 /* Drive sync core: keeps every device you use in step through your own Google Drive.
 
-   Shared by Ppl, Work, Life and Resume Engine (the same file in both repos; it
+   Shared by Ppl, Work, Life and Jobs (the same file in both repos; it
    follows the design of Wellness 1.2's sync.js). Each app calls
    SyncCore.create({ app, fileName, label }) once and gets its own instance.
 

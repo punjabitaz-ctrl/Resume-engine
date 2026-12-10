@@ -2,6 +2,15 @@
 
 Earlier versions are described in their commit messages.
 
+## 0.26.0 (10 Dec 2026): Jobs, with simpler menus
+
+- The app is now called **Jobs**, the name of its address (jobs.tazabbas.com): header, tab title, home-screen name, alerts, calendar file, guide and docs. The repository, the Worker and every stored key keep their old names, so saved data, sync and alerts carry on unchanged.
+- Thirteen tabs are now five sections: **Home** (Overview, Alerts), **Profile** (Sources, Fact base, Wins, Intake, Learned), **Apply** (Postings, Tailor, Outreach), **Interview** (Prep, Mock interview) and **Settings**. Pages of the open section show as tabs under the header. On a phone the five sections sit in a bar at the bottom of the screen.
+- The app opens on Home, which now holds the start checklist. Old links (#sources, #tailor and so on) still work.
+- The header keeps only the name, the save note and Sync. The theme switch, the counts and the guide moved to Settings.
+- Settings is grouped into cards: AI engine, Sync, Backup and restore, Appearance, Help (guide, checklist, how it works, sharing), Report a problem, Health check and Start over.
+- The guided tour is down from 17 steps to 8, and can be shown again from Settings, under Help.
+
 ## 0.25.0 (9 Dec 2026): the hosted copy at jobs.tazabbas.com
 
 - Resume Engine can now be hosted at `https://jobs.tazabbas.com` behind a Cloudflare Access sign-in, as LifeOS and Ppl are. That address is what lets a phone sync with a computer, take phone alerts and install the app, and lets testers use it with nothing to install. Steps, testers and updates: docs/HOSTING.md.

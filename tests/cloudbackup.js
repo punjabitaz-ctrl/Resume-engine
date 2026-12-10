@@ -2,7 +2,7 @@
 const {JSDOM}=require('jsdom');
 const html=require('./load')();const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
-const boot=async(withPicker)=>{const dom=new JSDOM(html,{runScripts:'dangerously',url:'http://localhost:8000/',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};
+const boot=async(withPicker)=>{const dom=new JSDOM(html,{runScripts:'dangerously',url:'http://localhost:8000/#sources',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};
   Object.defineProperty(w,'crypto',{value:require('crypto').webcrypto,configurable:true});w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;
   const f=require('fake-indexeddb');w.indexedDB=new f.IDBFactory();w.structuredClone=w.structuredClone||(o=>JSON.parse(JSON.stringify(o)));
   Object.defineProperty(w.navigator,'storage',{value:{persisted:async()=>true,persist:async()=>true},configurable:true});

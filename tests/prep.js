@@ -3,7 +3,7 @@ const {JSDOM}=require('jsdom');const fs=require('fs');const path=require('path')
 const html=require('./load')();const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 (async()=>{const prompts=[];let clip='';
- const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://tester.example/',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.TextDecoder=TextDecoder;w.Element.prototype.scrollIntoView=()=>{};
+ const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://tester.example/#sources',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.TextDecoder=TextDecoder;w.Element.prototype.scrollIntoView=()=>{};
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async t=>{clip=t}}});
   w.fetch=async(u,o)=>{const p=JSON.parse(o.body).messages[0].content;prompts.push(p);let out={};
    if(p.startsWith('Rewrite each part'))out={title:'',s:'Acme XR had no distribution in North America.',t:'',a:'Pitched Ingram Micro and negotiated terms.',r:'Signed in 5 months, adding 60 resellers.'};

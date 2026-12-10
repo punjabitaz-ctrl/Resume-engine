@@ -1,4 +1,4 @@
-# Start here: Resume Engine
+# Start here: Jobs
 
 Thanks for testing. This takes about 15 minutes the first time. You need:
 
@@ -13,7 +13,7 @@ Read **TESTER-KIT.md** (in the `docs` folder, or sent with this guide) after thi
 
 - **Web address (easiest).** Open the address Taz sends you, in Chrome or Edge, and go to step 4. Nothing to install. The first time, a Cloudflare page asks for your email: type the address Taz added for you, then the code Cloudflare emails you. That sign-in keeps the app private to Taz's testers. Each device stays signed in for a while, then asks again. The website only delivers the app; your data is kept in your own browser, not on the site.
 - **On your own computer.** Download the zip and follow steps 2 and 3. Use this if you would rather run everything locally.
-- **On your phone.** Open the web address in Chrome and sign in the same way. Chrome's menu, **Install app**, puts it on your home screen. Every screen fits a phone, and jobs show as cards you can edit. Backups download to the phone; the Google Drive and OneDrive buttons need a computer. A phone keeps its own data, separate from your computer, unless you turn on **Sync across devices** in Setup (Taz can give you what it needs). Without sync, pick the one you will mostly use.
+- **On your phone.** Open the web address in Chrome and sign in the same way. Chrome's menu, **Install app**, puts it on your home screen. Every screen fits a phone, and jobs show as cards you can edit. Backups download to the phone; the Google Drive and OneDrive buttons need a computer. A phone keeps its own data, separate from your computer, unless you turn on **Sync across devices** in Settings (Taz can give you what it needs). Without sync, pick the one you will mostly use.
 
 Pick one and stay with it. The web address and the local copy keep separate data, even in the same browser. To move from one to the other, back up in one (step 7) and restore in the other.
 
@@ -50,15 +50,15 @@ The app talks to Claude through Anthropic's API. A Claude.ai subscription (Pro) 
 
 1. Go to **platform.claude.com** and sign up or log in.
 2. Add credit: open **Billing**, choose **Buy credits** and buy the smallest amount it offers. Leave **auto-reload** off. That way your prepaid credit is your spending limit, and the key can never spend more.
-3. Create a key: open **API keys** (under Settings), choose **Create key**, name it `Resume Engine` and copy it. It is shown only once, so paste it somewhere safe for a minute. Menu names can move, so look around if a label is slightly different.
+3. Create a key: open **API keys** (under Settings), choose **Create key**, name it `Jobs` and copy it. It is shown only once, so paste it somewhere safe for a minute. Menu names can move, so look around if a label is slightly different.
 
 Treat the key like a password. Do not email it or paste it into a problem report.
 
-## 5. Connect the app (Setup tab)
+## 5. Connect the app (Settings)
 
 The first time you open the app, a guided tour starts by itself and points at each of these fields. You can follow it instead of this list, and bring it back any time with **Guided tour** at the top of the page.
 
-1. Open the **Setup** tab.
+1. Open the **Settings** tab.
 2. Under **AI engine**, set **Provider** to **Anthropic**.
 3. Paste your key into **API key**.
 4. Choose **Load models**, then pick a model in the **Model** list. A mid-sized model (the Sonnet family) is a good balance of quality and cost. The largest models cost more.
@@ -77,7 +77,7 @@ The **Alerts** tab reminds you to follow up after you apply, to prepare for inte
 
 Browsers can clear stored data on their own, for example when the disk is nearly full. A backup is your safety net.
 
-1. Open **Setup**, under **Your data**.
+1. Open **Settings**, under **Your data**.
 2. Type a backup password twice and choose where it goes:
    - **Download locked backup** saves the file to this computer.
    - **Back up to Google Drive** or **Back up to OneDrive** (Chrome or Edge) saves it into the folder that the Google Drive for desktop app or OneDrive keeps in sync, and that app uploads it. The first time, choose that folder; after that it is one tap. The file is locked before it is written, so Google and Microsoft cannot read it.
@@ -91,6 +91,6 @@ The app shows a reminder until you have a backup, and again when changes are mor
 - **The app is empty but you had data:** check that you used the start file, the same browser and the address `localhost:8000`. If it is still empty, restore your last backup.
 - **"Port 8000 is used by another program":** close other programs that run a local server, or restart the computer.
 - **Windows says Python is not installed:** run the Python installer again and tick **Add python.exe to PATH**.
-- **The AI step fails:** Setup shows what went wrong. Most often the credit has run out or the key was pasted with a missing character. Choose **Test connection** to check.
-- **A step fails or the data looks wrong:** choose **Run health check** on Setup. It can repair what it finds, and every repair can be undone.
-- **Anything else:** write down what you did and what you saw, and send it privately (see TESTER-KIT.md). The **Report a problem** box on Setup builds a report with the app version and error codes, but none of your resume content and no key. If you post it as a GitHub issue, it is public, so keep personal details out of it.
+- **The AI step fails:** Settings shows what went wrong. Most often the credit has run out or the key was pasted with a missing character. Choose **Test connection** to check.
+- **A step fails or the data looks wrong:** choose **Run health check** in Settings. It can repair what it finds, and every repair can be undone.
+- **Anything else:** write down what you did and what you saw, and send it privately (see TESTER-KIT.md). The **Report a problem** box in Settings builds a report with the app version and error codes, but none of your resume content and no key. If you post it as a GitHub issue, it is public, so keep personal details out of it.

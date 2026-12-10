@@ -21,7 +21,7 @@ Resume text, work history, wins, job postings, interview notes and an AI provide
 | 10 | Backups were plain JSON holding the whole work history | Anyone with the file reads everything | v0.14: every backup is encrypted with the user's password (AES-256-GCM, PBKDF2-SHA256, 600,000 rounds, fresh salt and nonce each time). No plain export exists. Wrong passwords and tampered files are rejected. Older plain backups still restore, with a warning |
 | 11 | The injection defence was a single fixed marker and a rule | Material could guess the marker, hide text in invisible characters, or pose as a system message | v0.15: one-time code on real markers per request; zero-width, direction-override, tag and control characters stripped from what is sent; a scan for wording aimed at an AI flags the source or posting; a flagged source is untrusted, so none of its facts is approved automatically; versions are checked for links and addresses missing from the user's facts; every number needs the user's confirmation before export |
 | 12 | One 170 KB code file | Hard to review and change safely | Split into twelve ordered files under `js/` |
-| 9 | Key storage was not explained | False sense of safety | Setup now says the key is stored unencrypted in this browser |
+| 9 | Key storage was not explained | False sense of safety | Settings now says the key is stored unencrypted in this browser |
 
 ## Checked and found sound
 
@@ -53,9 +53,9 @@ Reviewed before the first tester group. Fixed:
 
 - Problem reports no longer open a public GitHub issue. **Email this report** opens the tester's own mail, addressed privately, with the report (no resume content, no key) filled in.
 - A second tab of the app loads nothing and says the app is open in another tab, so two tabs cannot overwrite each other.
-- Plain http connections are allowed only to this computer (localhost, 127.0.0.1), in the page's policy and in the Setup and Whisper address checks. Providers use https.
+- Plain http connections are allowed only to this computer (localhost, 127.0.0.1), in the page's policy and in the Settings and Whisper address checks. Providers use https.
 - A crafted backup could place markup through a saved mock interview's speaker label. It now accepts only the two known values.
-- Setup shows requests and tokens used this session, as the provider reported them, and says the remembered key is saved unencrypted in this browser.
+- Settings shows requests and tokens used this session, as the provider reported them, and says the remembered key is saved unencrypted in this browser.
 - Leaving the page while recording, or with unsaved audio, asks first; recordings show their size and warn when too large for hosted Whisper services.
 - The hosted copy sends security headers from `_headers` (the same content policy plus no framing, no referrer, microphone for this site only).
 - The full test suite runs on GitHub on every push.
@@ -70,7 +70,7 @@ Hosting the app at its own https address also removes a localhost risk: every pr
 - The alert text waits on the phone in IndexedDB (`resume-engine-push`), outside the main data, so the service worker can show it while the app is closed. By default it names only the kind of reminder; names are shown only if the user picks that.
 - `sw.js` caches nothing and has no fetch handler, so it cannot serve a stale or tampered copy of the app. It reads only that small store and opens only the app's own address.
 - Turning alerts off, or Delete everything, tells the server to forget the phone, drops the browser's push address and deletes the store.
-- Accepted limit: the push service needs Cloudflare Access on the hosted address, so testers sign in with an email code before the app opens. The push Worker holds at most 12 phones for Resume Engine (docs/PHONE-ALERTS.md).
+- Accepted limit: the push service needs Cloudflare Access on the hosted address, so testers sign in with an email code before the app opens. The push Worker holds at most 12 phones for Jobs (docs/PHONE-ALERTS.md).
 
 ## Sync across devices (v0.24.0, 9 Dec 2026)
 

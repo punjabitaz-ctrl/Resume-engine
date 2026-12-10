@@ -3,7 +3,7 @@ const {JSDOM}=require('jsdom');const fs=require('fs');const path=require('path')
 const html=require('./load')();const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 const KEY='sk-test-abcdefghijklmnop1234';
-function mk(fetchImpl,opts){const prompts=[];const dom=new JSDOM(html,Object.assign({runScripts:'dangerously',url:'https://tester.example/',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};Object.defineProperty(w,'crypto',{value:require('crypto').webcrypto,configurable:true});w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;w.TextDecoder=TextDecoder;w.__pwned=0;
+function mk(fetchImpl,opts){const prompts=[];const dom=new JSDOM(html,Object.assign({runScripts:'dangerously',url:'https://tester.example/#sources',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};Object.defineProperty(w,'crypto',{value:require('crypto').webcrypto,configurable:true});w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;w.TextDecoder=TextDecoder;w.__pwned=0;
   if(opts&&opts.claude)w.claude={use:async()=>null};
   w.fetch=async(u,o)=>{const b=JSON.parse(o.body);prompts.push(b.messages[0].content);return fetchImpl(b)}}},{}));return{w:dom.window,d:dom.window.document,prompts}}
 const reply=o=>({ok:true,headers:{get:()=>'application/json'},json:async()=>({choices:[{message:{content:JSON.stringify(o)},finish_reason:'stop'}]})});

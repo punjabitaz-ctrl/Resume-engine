@@ -5,7 +5,7 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)process.exitCode=1};
 const SOURCE='Sample Person\ns@example.com | 555-0100\nChannel Manager, Acme XR, January 2026 to Present\nRan partner enablement training for reseller sales teams. Led 5 people on the partner team.\nEducation: B.S. Business, Example University';
 let EXTRACT,WRITE;
 (async()=>{const prompts=[];
- const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://tester.example/',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.TextDecoder=TextDecoder;
+ const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://tester.example/#sources',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.TextDecoder=TextDecoder;
   w.fetch=async(u,o)=>{const p=JSON.parse(o.body).messages[0].content;prompts.push(p);const out=p.startsWith('You are building')?EXTRACT:WRITE(w.__re.S);
    return{ok:true,headers:{get:()=>'application/json'},json:async()=>({choices:[{message:{content:JSON.stringify(out)},finish_reason:'stop'}]})}}}});
  const w=dom.window,d=w.document;await wait(300);const R=w.__re,S=R.S;R.AI.cfg.baseUrl='http://localhost:1/v1';R.AI.cfg.model='m';R.render();

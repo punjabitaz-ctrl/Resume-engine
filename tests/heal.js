@@ -3,7 +3,7 @@ const {JSDOM}=require('jsdom');const fs=require('fs');const path=require('path')
 const html=require('./load')();const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const GOOD={profile:{name:'Sample Person'},roles:[{company:'Acme',title:'Manager',start:'Jan 2020',end:'Present'}],facts:[{kind:'achievement',text:'Signed 12 partners',company:'Acme',title:'Manager'}]};
 const reply=(content,finish)=>({ok:true,headers:{get:()=>'application/json'},json:async()=>({choices:[{message:{content},finish_reason:finish||'stop'}]})});
-function mk(fetchImpl){const calls=[];const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://tester.example/',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.TextDecoder=TextDecoder;w.fetch=async(u,o)=>{const body=o&&o.body?JSON.parse(o.body):{};calls.push(body);return fetchImpl(body,calls)}}});
+function mk(fetchImpl){const calls=[];const dom=new JSDOM(html,{runScripts:'dangerously',url:'https://tester.example/#sources',pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};w.TextDecoder=TextDecoder;w.fetch=async(u,o)=>{const body=o&&o.body?JSON.parse(o.body):{};calls.push(body);return fetchImpl(body,calls)}}});
  const w=dom.window,d=w.document;return{w,d,calls,R:null,
   click:sel=>{const el=d.querySelector(sel);if(!el)throw new Error('no '+sel);el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}))},
   type:(sel,v)=>{const el=d.querySelector(sel);el.value=v;el.dispatchEvent(new w.Event('input',{bubbles:true}))}}}
@@ -55,12 +55,12 @@ const prompt=b=>(b.messages&&b.messages[0].content)||'';
  S.jobs=[{id:'j1',jdText:'x',addedAt:1}];S.resumes=[{id:'v1',jobId:'j1',createdAt:1,label:'v1',resume:{experience:'broken'}},{id:'v2',jobId:'missing',createdAt:2,label:'v2',resume:{}}];
  ok(t.R.checkData().length===5,'health check finds each kind of damage ('+t.R.checkData().map(i=>i.text).join(' | ')+')');
  const before=JSON.stringify(t.R.snapshot());t.w.location.hash='facts';await wait(30);t.R.render();
- ok(t.d.querySelector('.incident h2').textContent==='This screen could not be shown'&&t.d.querySelectorAll('#tabs a').length===13,'a screen that cannot draw shows a recovery card instead of breaking the app');
+ ok(t.d.querySelector('.incident h2').textContent==='This screen could not be shown'&&t.d.querySelectorAll('#nav a').length===5,'a screen that cannot draw shows a recovery card instead of breaking the app');
  ok(JSON.stringify(t.R.snapshot())===before,'damaged data is not touched before approval');
  t.click('[data-act=repairData]');await wait(100);ok(t.R.checkData().length===5&&t.R.doRepair()===0,'GUARDRAIL: data repair refuses a script-made click and a direct call');
  tap(t.w,t.d.querySelector('[data-act=repairData]'));await wait(100);
  ok(t.R.checkData().length===0&&S.facts.length===2&&S.resumes.length===1&&Array.isArray(S.resumes[0].resume.experience)&&!t.d.querySelector('.incident'),'approved repair fixes the data and the screen draws again');
  t.w.location.hash='data';await wait(30);t.R.render();tap(t.w,t.d.querySelector('[data-act=undoRepair]'));await wait(100);
  ok(t.R.S.resumes.length===2&&t.R.S.facts.length===4,'undo restores the data exactly as it was before the repair');
- S.jobs=null;t.w.location.hash='jobs';await wait(30);t.R.render();ok(!!t.d.querySelector('.incident')&&t.d.querySelector('#counts').textContent.includes('0 jobs'),'a missing list does not crash the page');t.w.close();
+ S.jobs=null;t.w.location.hash='jobs';await wait(30);t.R.render();ok(!!t.d.querySelector('.incident'),'a missing list does not crash the page');t.w.location.hash='data';await wait(30);t.R.render();ok(t.d.querySelector('#counts').textContent.includes('0 jobs'),'Settings counts a missing list as none');t.w.close();
 })().catch(e=>{console.error('FAIL',e);process.exit(1)});

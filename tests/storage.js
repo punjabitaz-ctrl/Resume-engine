@@ -6,7 +6,7 @@ function fakeDb(docs,canWrite){const snap=(p)=>({id:p.split('/').pop(),exists:p 
  return{doc,collection:col}}
 const JD=('Partner Development Manager, AI Platforms. Build channel partnerships, partner enablement, co-sell, generative AI, Salesforce, Ingram Micro. ').repeat(3);
 function mk(docs,{owner=true,canWrite=()=>true,id='u1',url}={}){const calls=[];const saved=[];
- const dom=new JSDOM(html,{runScripts:'dangerously',url:url||('file://'+path.join(__dirname,'../index.html')),pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};Object.defineProperty(w,'crypto',{value:require('crypto').webcrypto,configurable:true});w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;
+ const dom=new JSDOM(html,{runScripts:'dangerously',url:url||('file://'+path.join(__dirname,'../index.html')+'#sources'),pretendToBeVisual:true,beforeParse(w){w.scrollTo=()=>{};Object.defineProperty(w,'crypto',{value:require('crypto').webcrypto,configurable:true});w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;
   const sample=async()=>({text:'x'});sample.json=async(prompt,o)=>{calls.push(prompt);
    if(prompt.startsWith('You are building'))return{profile:{name:'Sample Person',email:'s@e.co',phone:'555'},roles:[{company:'Acme XR',title:'Channel Manager',start:'Jan 2026',end:'Present'},{company:'Acme XR',title:'Channel & Partnerships Manager',start:'Jan 2026',end:'Present'}],facts:[{kind:'achievement',text:'Signed 12 distribution partners including Ingram Micro, part '+calls.length,company:'Acme XR',title:'Channel Manager'},{kind:'skill',text:'Salesforce, channel partnerships, partner enablement '+calls.length},{kind:'education',text:'B.S. Business '+calls.length}]};
    if(prompt.startsWith('Analyze this job'))return{company:'ExampleCo',title:'PDM',keywords:[{term:'channel partnerships',weight:3},{term:'partner enablement',weight:3},{term:'generative AI',weight:2},{term:'Salesforce',weight:1}]};
@@ -46,11 +46,11 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  // A2: reload same docs → persists, no re-migration, no dup
  ({dom,w}=mk(docs));await wait(300);console.log('A2 reload',w.__re.Store.mode,w.__re.S.facts.length,w.__re.S.jobs.length,w.__re.S.resumes.length);w.close();
  // B: friend who cannot write → local, sees none of the owner's data
- ({dom,w}=mk(docs,{owner:false,canWrite:()=>false,id:'u3',url:'https://example.test/'}));await wait(300);console.log('B friend mode',w.__re.Store.mode,'facts',w.__re.S.facts.length,'note:',w.document.querySelector('#storeNote').textContent,'owner hint',w.document.body.innerHTML.includes('send a link to Claude'));
+ ({dom,w}=mk(docs,{owner:false,canWrite:()=>false,id:'u3',url:'https://example.test/#sources'}));await wait(300);console.log('B friend mode',w.__re.Store.mode,'facts',w.__re.S.facts.length,'note:',w.document.querySelector('#storeNote').textContent,'owner hint',w.document.body.innerHTML.includes('send a link to Claude'));
  w.__re.S.memory.push({id:'m1',text:'x'});w.__re.Store.state('memory');await wait(50);console.log('B local saved',w.localStorage.getItem('resume-engine').length,'leaked to db',Object.keys(docs).some(k=>k.includes('u3')));w.close();
- ({dom,w}=mk(docs,{owner:false,canWrite:()=>false,id:'u3',url:'https://example.test/'}));
+ ({dom,w}=mk(docs,{owner:false,canWrite:()=>false,id:'u3',url:'https://example.test/#sources'}));
  // C: friend who can write own subtree (org contributor), separate id
  const docs2=JSON.parse(JSON.stringify(docs));({dom,w}=mk(docs2,{owner:false,id:'u2'}));await wait(300);console.log('C contributor',w.__re.Store.mode,'facts',w.__re.S.facts.length,'meta',!!docs2['data/users/u2/meta']);w.close();
  // D: no claude at all
- const dom4=new JSDOM(html,{runScripts:'dangerously',url:'file:///x/index.html',beforeParse(w){w.scrollTo=()=>{}}});await wait(200);console.log('D standalone',dom4.window.__re.Store.mode,dom4.window.document.querySelectorAll('#tabs a').length);dom4.window.close();
+ const dom4=new JSDOM(html,{runScripts:'dangerously',url:'file:///x/index.html#sources',beforeParse(w){w.scrollTo=()=>{}}});await wait(200);console.log('D standalone',dom4.window.__re.Store.mode,dom4.window.document.querySelectorAll('#tabs a').length);dom4.window.close();
 })().catch(e=>{console.error('FAIL',e);process.exit(1)});
