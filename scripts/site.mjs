@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT = 'site';
 // Single files at the top of the repository, then whole folders. Paths are the same inside site/.
-export const TOP = ['index.html', 'app.css', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', '_headers', 'robots.txt', 'LICENSE'];
+export const TOP = ['index.html', 'app.css', 'sw.js', 'manifest.webmanifest', 'icon-32.png', 'icon-192.png', 'icon-512.png', '_headers', 'robots.txt', 'LICENSE'];
 export const DIRS = ['js', 'lib'];
 // Never served, even if someone drops such a file into js/ or lib/ later.
 const NEVER = /(^|\/)(\.|node_modules\/|tests?\/|docs\/)|\.(md|py|bat|command|map|zip)$/i;
