@@ -56,7 +56,7 @@ Treat the key like a password. Do not email it or paste it into a problem report
 
 ## 5. Connect the app (Settings)
 
-The first time you open the app, a guided tour starts by itself and points at each of these fields. You can follow it instead of this list, and bring it back any time with **Guided tour** at the top of the page.
+The first time you open the app, a guided tour starts by itself and points at each of these fields. You can follow it instead of this list, and bring it back any time from **Settings**, **Show the guide**.
 
 1. Open the **Settings** tab.
 2. Under **AI engine**, set **Provider** to **Anthropic**.
@@ -67,11 +67,11 @@ The first time you open the app, a guided tour starts by itself and points at ea
 
 ## 6. Use it
 
-The **Sources** tab opens with a **Start here** list of seven steps. Each step ticks itself when it is done. The test script in TESTER-KIT.md walks through the same steps in more detail.
+The **Home** page opens with a **Start here** checklist of eight steps. Each step ticks itself when it is done. The test script in TESTER-KIT.md walks through the same steps in more detail.
 
 ## Alerts
 
-The **Alerts** tab reminds you to follow up after you apply, to prepare for interviews, to apply to roles you saved and to keep learning. Choose what you want there, add your certifications and learning plans, and tap **These alerts suit me**. On the web address, a phone can also get alerts while the app is closed: open the Alerts tab on the phone and tap **Turn on phone alerts on this device**. On iPhone, add the app to the Home Screen first and open it from there. On a copy run on your own computer, use **Download calendar file** instead.
+**Home**, then **Alerts**, reminds you to follow up after you apply, to prepare for interviews, to apply to roles you saved and to keep learning. Choose what you want there, add your certifications and learning plans, and tap **These alerts suit me**. On the web address, a phone can also get alerts while the app is closed: open Alerts on the phone and tap **Turn on phone alerts on this device**. On iPhone, add the app to the Home Screen first and open it from there. On a copy run on your own computer, use **Download calendar file** instead.
 
 ## 7. Back up at the end of every session
 
