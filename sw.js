@@ -1,4 +1,4 @@
-/* Work service worker (0.27.1): phone alerts only. It caches nothing and never touches a request, so the app always loads fresh
+/* Work service worker (0.28.0): phone alerts only. It caches nothing and never touches a request, so the app always loads fresh
    from its own address. A push from the alert server carries no text: the worker shows the line that the app saved on this device for the
    alert that is due (IndexedDB "resume-engine-push"), or a general line if none is. A tap opens the app at its Alerts tab. It reads no
    other data and sends nothing. */

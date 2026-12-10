@@ -112,6 +112,7 @@ function driveSyncController(){
     if(g!==this.gen)return false;
     this.ledger=r.ledger;await Local.set(r.ledger,'syncLedger');
     this.error='';this.cfg.lastSync=Date.now();this.cfg.everSynced=true;await this.saveCfg();
+    if(typeof Hub!=='undefined'&&Hub)Hub.send(false).catch(e=>logErr('hub',e));/* Feed Dashboard (03d-hub.js): sends only when something changed */
     if(r.changed)this.redraw();
     if(held)toast(held+' item'+(held===1?' was':'s were')+' missing on this device, too many at once to be a deliberate delete, so nothing was deleted on your other devices. They were brought back from Google Drive.','bad');
     else if(interactive)toast(r.changed?'Synced. '+r.changed+' change'+(r.changed===1?'':'s')+' from your other devices.':r.uploaded?'Synced to Google Drive.':'Everything is already in sync.');

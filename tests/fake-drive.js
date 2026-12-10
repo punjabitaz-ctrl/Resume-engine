@@ -20,7 +20,7 @@ function fakeDrive() {
       if (method === 'GET' && p === '/drive/v3/files') {
         if (u.searchParams.get('spaces') !== 'appDataFolder') return reply(400, {});
         const name = /name='([^']+)'/.exec(u.searchParams.get('q') || '')[1];
-        const list = [...files.values()].filter((f) => f.name === name).map((f) => ({ id: f.id, version: String(f.version) }));
+        const list = [...files.values()].filter((f) => f.name === name).map((f) => ({ id: f.id, version: String(f.version), size: String(String(f.content).length) }));
         return reply(200, { files: list });
       }
       let m = /^\/drive\/v3\/files\/([^/]+)$/.exec(p);
@@ -33,9 +33,9 @@ function fakeDrive() {
       }
       if (method === 'POST' && p === '/upload/drive/v3/files') {
         const body = String(o.body);
-        const parts = body.split(/\r\n--syncpart[a-f0-9]+(?:--)?/);
+        const parts = body.split(/\r\n--[a-z]+[a-f0-9]+(?:--)?/);
         const meta = JSON.parse(/\r\n\r\n(\{.*\})/.exec(body)[1]);
-        const content = /Content-Type: application\/json\r\n\r\n([\s\S]*)\r\n--syncpart[a-f0-9]+--$/.exec(body)[1];
+        const content = /Content-Type: application\/json\r\n\r\n([\s\S]*)\r\n--[a-z]+[a-f0-9]+--$/.exec(body)[1];
         if (!parts.length || !meta.parents || meta.parents[0] !== 'appDataFolder') return reply(400, {});
         const id = `file${String(next++).padStart(6, '0')}`;
         files.set(id, { id, name: meta.name, content, version: 1 });

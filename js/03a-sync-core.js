@@ -406,7 +406,7 @@
 
     return {
       SCOPE, FILE_NAME, NONCE_KEY, available, validClientId, redirectUri, authUrl, parseFragment, consumeReturn, takeReturn,
-      setToken, connected, disconnect, silentTried, markSilent, useFetch,
+      setToken, connected, disconnect, silentTried, markSilent, useFetch, api,
       seal, unseal, findFile, removeAll, syncWith, expiresAt: () => (connected() ? tokenExp : 0)
     };
   }
