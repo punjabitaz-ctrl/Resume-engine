@@ -97,19 +97,19 @@ const plural=(n,one,many)=>n+' '+(n===1?one:many);
 const joinList=xs=>xs.length<=1?xs.join(''):xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1];
 function alLine(xs,show){const late=xs.filter(x=>x.status==='late').length,today=xs.filter(x=>x.status==='today').length,soon=xs.length-late-today,parts=[];
  if(late)parts.push(plural(late,'overdue','overdue'));if(today)parts.push(plural(today,'due today','due today'));if(soon)parts.push(plural(soon,'coming up','coming up'));
- const title=show==='generic'?'Jobs':'Jobs: '+plural(xs.length,'thing needs you','things need you');let body;
- if(show==='generic')body=joinList(parts)+'. Open Jobs to see them.';
+ const title=show==='generic'?'Work':'Work: '+plural(xs.length,'thing needs you','things need you');let body;
+ if(show==='generic')body=joinList(parts)+'. Open Work to see them.';
  else if(show==='kind'){const w=[...new Set(xs.map(x=>x.word))];body=joinList(w.slice(0,4)).replace(/^./,c=>c.toUpperCase())+(w.length>4?' and more':'')+': '+joinList(parts)+'.'}
  else body=xs.slice(0,3).map(x=>x.short+': '+x.name+' ('+(x.status==='late'?'overdue':x.status==='today'?'today':fmtDay(x.date))+')').join('; ')+(xs.length>3?'; and '+(xs.length-3)+' more':'')+'.';
  return{title,body:body.slice(0,180)}}
 function alOutbox(now){now=now||Date.now();const c=alCfg(),out=[],today=dayOf(now),end=now+AL_AHEAD-120000;if(!c.on)return out;
  for(let i=0;i<9;i++){const d=dAdd(today,i),at=atLocal(d,c.hour,0);if(at<=now+60000||at>end)continue;const xs=alList(d).filter(x=>x.alerts);if(!xs.length)continue;const l=alLine(xs,c.show);out.push({id:'d'+d.replace(/-/g,''),at,title:l.title,body:l.body})}
  if(c.kinds.interview.on)for(const s of alSources(today)){if(s.kind!=='interview'||!s.at)continue;const at=s.at-2*36e5,r=c.rec[alKey(s)]||{};if(at<=now+60000||at>end||(r.ack&&r.ack===s.date))continue;
-  out.push({id:('i'+at.toString(36)+out.length.toString(36)).slice(0,24),at,title:c.show==='generic'?'Jobs':'Jobs: interview in 2 hours',body:(c.show==='names'?s.what+', '+s.name+'.':c.show==='kind'?'An interview starts at '+fmtTime(s.at)+'.':'Something starts in 2 hours. Open Jobs to see it.').slice(0,180)})}
+  out.push({id:('i'+at.toString(36)+out.length.toString(36)).slice(0,24),at,title:c.show==='generic'?'Work':'Work: interview in 2 hours',body:(c.show==='names'?s.what+', '+s.name+'.':c.show==='kind'?'An interview starts at '+fmtTime(s.at)+'.':'Something starts in 2 hours. Open Work to see it.').slice(0,180)})}
  out.sort((a,b)=>a.at-b.at);const seen=new Set();return out.filter(e=>!seen.has(e.at)&&seen.add(e.at)).slice(0,AL_MAX)}
 
 /* ---- calendar file: the dated reminders as events with an alarm, for any calendar app ---- */
-function alIcs(){const c=alCfg(),today=dayOf(Date.now()),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Jobs//Alerts//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:Jobs'];
+function alIcs(){const c=alCfg(),today=dayOf(Date.now()),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Work//Alerts//EN','CALSCALE:GREGORIAN','X-WR-CALNAME:Work'];
  const tx=s=>String(s).replace(/[\r\n]+/g,' ').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,');
  const fold=l=>{const o=[];let s=l;while(s.length>73){o.push(s.slice(0,73));s=' '+s.slice(73)}o.push(s);return o.join('\r\n')};
  const ymd=s=>s.replace(/-/g,''),loc=t=>{const d=new Date(t);return d.getFullYear()+alP2(d.getMonth()+1)+alP2(d.getDate())+'T'+alP2(d.getHours())+alP2(d.getMinutes())+'00'};
@@ -156,7 +156,7 @@ const Push={DB:'resume-engine-push',dev:null,perm:'default',next:0,sig:null,deb:
   try{const reg=navigator.serviceWorker&&navigator.serviceWorker.getRegistration?await navigator.serviceWorker.getRegistration():null,s=reg&&reg.pushManager?await reg.pushManager.getSubscription():null;if(s)await s.unsubscribe()}catch(e){}
   await Promise.all([this.del('device'),this.del('outbox'),this.del('shown')]).catch(()=>{})},
  async erase(){await this.forget(true).catch(()=>{});await new Promise(res=>{try{const r=indexedDB.deleteDatabase(this.DB);r.onsuccess=r.onerror=r.onblocked=()=>res()}catch(e){res()}})},
- async test(){if(!this.dev)throw new Error('Turn phone alerts on first.');const box=((await this.get('outbox'))||[]).filter(e=>e&&!e.test);box.unshift({id:'test'+Date.now().toString(36).slice(-6),test:true,at:Date.now(),title:'Jobs',body:'Phone alerts work on this device.'});await this.set('outbox',box);await this.api('POST','/push/test',{id:this.dev.id})},
+ async test(){if(!this.dev)throw new Error('Turn phone alerts on first.');const box=((await this.get('outbox'))||[]).filter(e=>e&&!e.test);box.unshift({id:'test'+Date.now().toString(36).slice(-6),test:true,at:Date.now(),title:'Work',body:'Phone alerts work on this device.'});await this.set('outbox',box);await this.api('POST','/push/test',{id:this.dev.id})},
  // After any change that moves an alert, the week's alerts are sent again a few seconds later.
  afterRender(){if(!this.dev)return;let sig;try{sig=JSON.stringify(alOutbox())}catch(e){return}if(sig===this.sig)return;this.sig=sig;clearTimeout(this.deb);this.deb=setTimeout(()=>this.refresh(),3000);if(this.deb&&this.deb.unref)this.deb.unref()},
  listen(){try{if(navigator.serviceWorker&&navigator.serviceWorker.addEventListener)navigator.serviceWorker.addEventListener('message',ev=>{if(ev&&ev.data&&ev.data.type==='resume-alerts'){location.hash='alerts';render()}})}catch(e){}},

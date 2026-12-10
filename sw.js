@@ -1,4 +1,4 @@
-/* Jobs service worker (0.26.1): phone alerts only. It caches nothing and never touches a request, so the app always loads fresh
+/* Work service worker (0.27.0): phone alerts only. It caches nothing and never touches a request, so the app always loads fresh
    from its own address. A push from the alert server carries no text: the worker shows the line that the app saved on this device for the
    alert that is due (IndexedDB "resume-engine-push"), or a general line if none is. A tap opens the app at its Alerts tab. It reads no
    other data and sends nothing. */
@@ -31,8 +31,8 @@ self.addEventListener('activate', function (e) { e.waitUntil(self.clients && sel
 self.addEventListener('push', function (ev) {
   ev.waitUntil(Promise.all([get('outbox'), get('shown')]).then(function (r) {
     var shown = Array.isArray(r[1]) ? r[1] : [], p = pickDue(r[0], shown, Date.now()), e = p.e;
-    var title = e && typeof e.title === 'string' ? e.title.slice(0, 80) : 'Jobs';
-    var body = e && typeof e.body === 'string' ? e.body.slice(0, 180) : 'Something in your job search needs you. Open Jobs to see it.';
+    var title = e && typeof e.title === 'string' ? e.title.slice(0, 80) : 'Work';
+    var body = e && typeof e.body === 'string' ? e.body.slice(0, 180) : 'Something in your job search needs you. Open Work to see it.';
     return set('shown', shown.concat(p.ids).slice(-100)).then(function () {
       return self.registration.showNotification(title, { body: body, tag: 'resume-alerts', renotify: true, icon: BASE + 'icon-192.png', badge: BASE + 'icon-192.png', data: { id: e ? e.id : '' } });
     });

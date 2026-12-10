@@ -2,6 +2,12 @@
 
 Earlier versions are described in their commit messages.
 
+## 0.27.0 (10 Dec 2026): Work, at work.tazabbas.com
+
+- The app is now called **Work** and lives at **work.tazabbas.com**: header, tab title, home-screen name, alerts, calendar file, guide, problem reports and docs. The deploy now offers work.tazabbas.com, and the double-click file is **Deploy Work.bat**.
+- jobs.tazabbas.com keeps answering until the move is finished, so nothing breaks meanwhile. Data in the browser belongs to each address, so on the new address connect Drive sync again with the same passphrase and enter the AI key again; turn phone alerts on again and add the app to the home screen again.
+- The repository, the Worker, the sync file and every stored key keep their old names, so saved data and sync carry on unchanged.
+
 ## 0.26.1 (10 Dec 2026): a business-like icon
 
 - New app icon: a cream briefcase with a gold clasp on navy, in place of the paper sheet. It shows on the home screen, in phone alerts and, new, in the browser tab.

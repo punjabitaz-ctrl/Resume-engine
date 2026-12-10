@@ -88,11 +88,11 @@ const J=o=>({ok:true,status:200,type:'basic',headers:{get:()=>'application/json'
  const box=R.alOutbox(),now=Date.now();
  ok(box.length>0&&box.length<=21&&box.every(e=>e.at>now&&e.at<=now+8*864e5)&&new Set(box.map(e=>e.at)).size===box.length,'phone alerts: at most 21, all within the next 8 days, one per time');
  const ivAt=at(T(1),14)-2*36e5;ok(box.some(e=>e.at===ivAt&&/interview/i.test(e.title)),'an interview with a time gets its own alert two hours before');
- const day=box.find(e=>e.id.startsWith('d'));ok(day&&new Date(day.at).getHours()===9&&day.title.startsWith('Jobs'),'the daily alert comes at 9 by default');
+ const day=box.find(e=>e.id.startsWith('d'));ok(day&&new Date(day.at).getHours()===9&&day.title.startsWith('Work'),'the daily alert comes at 9 by default');
  const txt=box.map(e=>e.title+' '+e.body).join(' ');ok(!/Acme|Beta|Delta|Gamma|Sam/.test(txt),'by default an alert names the kind of reminder, never a company or person');
  click('[data-act=alSetupDone]');await wait(20);change('[data-chg=alShow]','names');await wait(20);
  ok(R.alOutbox().some(e=>/Sales Engineer at Delta/.test(e.body)),'with names chosen, the alert names the role');
- change('[data-chg=alShow]','generic');await wait(20);ok(R.alOutbox().every(e=>e.title==='Jobs'&&!/Delta|Acme|interview/i.test(e.body)),'with a general line chosen, the alert says only that something needs you');
+ change('[data-chg=alShow]','generic');await wait(20);ok(R.alOutbox().every(e=>e.title==='Work'&&!/Delta|Acme|interview/i.test(e.body)),'with a general line chosen, the alert says only that something needs you');
  change('[data-chg=alHour]','7');await wait(20);ok(R.alOutbox().filter(e=>e.id.startsWith('d')).every(e=>new Date(e.at).getHours()===7),'the daily alert hour can be changed');
  ok(!/[–—]/.test(view()+JSON.stringify(R.alOutbox())+R.alLine(R.alList(),'kind').body),'no em or en dash anywhere in alert text');
  // calendar file
@@ -137,10 +137,10 @@ const J=o=>({ok:true,status:200,type:'basic',headers:{get:()=>'application/json'
  ctx.self={location:{href:'https://resume.example/sw.js',origin:'https://resume.example'},addEventListener:(t,fn)=>{hs[t]=fn},skipWaiting(){},registration:{showNotification:async(t,o)=>{shown.push({t,o})}},clients:{claim:async()=>{},matchAll:async()=>[],openWindow:async u=>{opened.push(u)}}};
  vm.createContext(ctx);vm.runInContext(sw,ctx);
  ok(!hs.fetch&&hs.push&&hs.notificationclick,'the service worker handles pushes and taps only, and never touches a page request');
- await ctx.set('outbox',[{id:'d20261209',at:Date.now()-60000,title:'Jobs: 2 things need you',body:'A follow-up and an interview: 2 due today.'},{id:'d20261210',at:Date.now()+864e5,title:'later',body:'later'}]);
+ await ctx.set('outbox',[{id:'d20261209',at:Date.now()-60000,title:'Work: 2 things need you',body:'A follow-up and an interview: 2 due today.'},{id:'d20261210',at:Date.now()+864e5,title:'later',body:'later'}]);
  const push=async()=>{let p;hs.push({waitUntil:x=>{p=x}});await p};
- await push();ok(shown[0]&&shown[0].t==='Jobs: 2 things need you'&&shown[0].o.body.includes('2 due today')&&shown[0].o.tag==='resume-alerts','an empty push shows the line saved for the alert that is due');
- await push();ok(shown[1]&&shown[1].t==='Jobs'&&!/later/.test(shown[1].o.body),'a push with nothing due shows a general line, never a future one');
+ await push();ok(shown[0]&&shown[0].t==='Work: 2 things need you'&&shown[0].o.body.includes('2 due today')&&shown[0].o.tag==='resume-alerts','an empty push shows the line saved for the alert that is due');
+ await push();ok(shown[1]&&shown[1].t==='Work'&&!/later/.test(shown[1].o.body),'a push with nothing due shows a general line, never a future one');
  let pc;hs.notificationclick({notification:{close(){}},waitUntil:x=>{pc=x}});await pc;ok(opened[0]==='https://resume.example/#alerts','tapping an alert opens the app at its Alerts tab');
  // turning off and deleting everything
  clickP('[data-act=alPushOff]');await wait(100);ok(srv.del===1&&w.__unsub===1&&!(await R.Push.get('device'))&&!(await R.Push.get('outbox')),'turning off tells the server to forget the phone, drops the push address and the saved lines');

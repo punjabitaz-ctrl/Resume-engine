@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Jobs: puts the hosted copy live on your Cloudflare account in one command, run on your own computer.
+// Work: puts the hosted copy live on your Cloudflare account in one command, run on your own computer.
 //
-//   node deploy/cloudflare/deploy.mjs              (or double-click "Deploy Jobs.bat" on Windows)
+//   node deploy/cloudflare/deploy.mjs              (or double-click "Deploy Work.bat" on Windows)
 //   node deploy/cloudflare/deploy.mjs --dry-run    (shows every step, changes nothing)
 //   node deploy/cloudflare/deploy.mjs --check-only (only checks that the address asks for the Access sign-in)
 //
-// It asks for the address (jobs.tazabbas.com unless you type another), makes sure you have made the Access application first, checks
+// It asks for the address (work.tazabbas.com unless you type another), makes sure you have made the Access application first, checks
 // that nothing else already answers at that address, makes the lean site/ folder, signs you in to Cloudflare (your browser opens, once
 // per computer), deploys, and then checks from outside that the address asks for the Access sign-in. If the app answers without a
 // sign-in, it offers to take it offline at once. It reads no secret and writes only site/ and, for another address,
@@ -20,7 +20,7 @@ import { makeSite } from '../../scripts/site.mjs';
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const BASE_CONFIG = 'wrangler.jsonc';
 export const OTHER_CONFIG = 'wrangler.deploy.jsonc';
-export const DEFAULT_HOST = 'jobs.tazabbas.com';
+export const DEFAULT_HOST = 'work.tazabbas.com';
 export const WORKER = 'resume-engine';
 export const HOST_RE = /^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/;
 
@@ -45,7 +45,7 @@ export function judgeBefore(status, location) {
   if (status === 0) return { go: true, text: 'Nothing answers at this address yet. The deploy will set it up.' };
   if ((status >= 301 && status <= 308) && isAccess(location)) return { go: true, text: 'The address already asks for the Access sign-in. Good.' };
   if (status === 401 || status === 403) return { go: true, text: 'The address already refuses visitors who have not signed in. Good.' };
-  return { go: false, text: 'Something already answers at this address without a sign-in (' + status + (location ? ', to ' + location : '') + '). If it is an earlier Jobs deploy, fix its Access application first (docs/HOSTING.md, step 2), then run this again. If it is something else, choose another address.' };
+  return { go: false, text: 'Something already answers at this address without a sign-in (' + status + (location ? ', to ' + location : '') + '). If it is an earlier Work deploy, fix its Access application first (docs/HOSTING.md, step 2), then run this again. If it is something else, choose another address.' };
 }
 
 // The same check after the deploy.
@@ -95,14 +95,14 @@ export async function main(argv, deps = {}) {
   const major = Number(process.versions.node.split('.')[0]);
   if (major < 18) { say('This needs Node 18 or later. You have ' + process.versions.node + '. Install the current Node LTS from nodejs.org and run it again.'); return 1; }
   try {
-    say('Jobs: deploying the hosted copy to your Cloudflare account.' + (dry ? ' DRY RUN: nothing changes on Cloudflare.' : ''));
+    say('Work: deploying the hosted copy to your Cloudflare account.' + (dry ? ' DRY RUN: nothing changes on Cloudflare.' : ''));
     say('');
     let host = '';
     for (let i = 0; i < 3 && !host; i++) {
       const a = await io.ask('Address [' + DEFAULT_HOST + ']: ');
       if (a === null) throw new Error('Stopped: no answer.');
       host = a.trim() ? cleanHost(a) : DEFAULT_HOST;
-      if (!host) say('  An address like jobs.tazabbas.com, on a domain in your Cloudflare account.');
+      if (!host) say('  An address like work.tazabbas.com, on a domain in your Cloudflare account.');
     }
     if (!host) throw new Error('Stopped after three tries.');
 
@@ -171,10 +171,10 @@ export async function main(argv, deps = {}) {
     }
     if (!v.ok) { say('\nCould not confirm the sign-in yet. Open https://' + host + ' in a private window: you must see the Access sign-in, not the app.\nTo check again later: node deploy/cloudflare/deploy.mjs --check-only'); return 1; }
 
-    say('\nDone. Jobs is live at https://' + host + ' behind your Access sign-in.');
+    say('\nDone. Work is live at https://' + host + ' behind your Access sign-in.');
     say('Next (docs/HOSTING.md, "After the first deploy"):');
     say('  1. Google Drive sync: add https://' + host + ' to the OAuth client\'s JavaScript origins and https://' + host + '/ to its redirect URIs.');
-    say('  2. Phone alerts: run the push service setup again and give ' + host + ' as Jobs\'s address, with this Access application\'s AUD tag.');
+    say('  2. Phone alerts: run the push service setup again and give ' + host + ' as Work\'s address, with this Access application\'s AUD tag.');
     say('  3. On your phone: open https://' + host + ' in Chrome, sign in with the code Cloudflare emails you, then Chrome menu, Install app.');
     say('Run this again after any update to redeploy. Your data and your testers\' data stay in each browser; a redeploy never touches it.');
     return 0;

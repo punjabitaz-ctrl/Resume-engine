@@ -1,6 +1,6 @@
 # Sync across devices: one-time Google setup (v0.24.0)
 
-Jobs can keep your fact base, jobs and resumes the same on every device you use, through your own Google Drive. You do the Google part once. After that, each device needs only the client ID and your sync passphrase.
+Work can keep your fact base, jobs and resumes the same on every device you use, through your own Google Drive. You do the Google part once. After that, each device needs only the client ID and your sync passphrase.
 
 ## What it does
 
@@ -14,7 +14,7 @@ Jobs can keep your fact base, jobs and resumes the same on every device you use,
 ## Where it works
 
 - The copy on your computer, started with `start-windows.bat` or `start-mac.command` at `http://localhost:8000`. Always open it at `localhost`, as the start files do: `127.0.0.1:8000` is a different address to Google.
-- The hosted copy at `https://jobs.tazabbas.com` (docs/HOSTING.md), once it is deployed. That is what lets a phone and a computer sync: a phone cannot open your computer's `localhost`. Until it is deployed, sync works between computers that each run the local copy.
+- The hosted copy at `https://work.tazabbas.com` (docs/HOSTING.md), once it is deployed. That is what lets a phone and a computer sync: a phone cannot open your computer's `localhost`. Until it is deployed, sync works between computers that each run the local copy.
 - Not inside Claude, and not when `index.html` is opened straight from a folder.
 
 ## Reuse the Google project from LifeOS and Wellness sync
@@ -28,8 +28,8 @@ For the copy on your computer:
 
 For the hosted copy (if you deploy it at another address, use that one):
 
-- Authorised JavaScript origins: `https://jobs.tazabbas.com`
-- Authorised redirect URIs: `https://jobs.tazabbas.com/` (with the slash at the end)
+- Authorised JavaScript origins: `https://work.tazabbas.com`
+- Authorised redirect URIs: `https://work.tazabbas.com/` (with the slash at the end)
 
 Testers who use your client ID: add each one's Google account under **Test users** on the project's OAuth consent screen (or Audience) first (docs/HOSTING.md, Testers).
 
@@ -46,7 +46,7 @@ Save, then copy the client ID (it ends in `.apps.googleusercontent.com`). Google
 ## On each device
 
 1. **First device** (the one with your data): **Settings** > **Sync across devices**. Paste the client ID, choose a sync passphrase of 10 characters or more, type it twice, and press **Sync now**. Google asks you to sign in and allow access to the app's own data. Google warns that the app is unverified because it is your own test project; that is expected. You come back to the app and it uploads the locked copy.
-2. **Another device**: open Jobs there, **Settings** > **Sync across devices**, the same client ID and the same passphrase, **Sync now**. Everything from the first device arrives. If that device already had data, both sides are merged.
+2. **Another device**: open Work there, **Settings** > **Sync across devices**, the same client ID and the same passphrase, **Sync now**. Everything from the first device arrives. If that device already had data, both sides are merged.
 3. The AI key is not synced, so connect the AI engine on each device (Settings > AI engine).
 
 ## Day to day
